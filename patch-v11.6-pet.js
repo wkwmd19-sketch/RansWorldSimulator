@@ -123,8 +123,9 @@ function renderExtras(){
  thead.appendChild(header);table.appendChild(thead);
  const tbody=document.createElement("tbody");
  for(const [name,id] of [
-  ["명중 / STR·DEX·INT·LUK","accuracy"],
-  ["크리티컬 확률","critChance"],["크리티컬 데미지","critDamage"],["스킬 데미지","skillDamage"]
+  ["명중","accuracy"],
+  ["크리티컬 확률","critChance"],["크리티컬 데미지","critDamage"],
+  ["STR","str"],["DEX","dex"],["INT","int"],["LUK","luk"],["스킬 데미지","skillDamage"]
  ]){
   const row=document.createElement("tr"),a=document.createElement("td");a.textContent=name;row.appendChild(a);
   for(let g=0;g<4;g++){const cell=document.createElement("td");cell.textContent=rangeText(PET_OPTIONS[id],g);row.appendChild(cell);}

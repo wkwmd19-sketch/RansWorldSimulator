@@ -1,7 +1,7 @@
 /* RWS v11.03 · canonical version indicator, integrity check, immutable update navigation. */
 (function(){
   "use strict";
-  const CURRENT="11.6", LABEL="v"+CURRENT, ROOT="./";
+  const CURRENT="11.6", ROOT="./";
   const $=id=>document.getElementById(id);
   const parse=v=>{const m=String(v||"").replace(/^v/i,"").match(/^(\d+)\.(\d+)(?:\.(\d+))?$/);return m?[+m[1],+m[1]===11?Number("0."+m[2]):+m[2],+(m[3]||0)]:null};
   const cmp=(a,b)=>{const x=parse(a),y=parse(b);if(!x||!y)return 0;for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]-y[i]}return 0};
@@ -9,20 +9,6 @@
     const expected="app-v"+version+".html";
     return name===expected&&/^app-v\d+\.\d+(?:\.\d+)?\.html$/.test(name)?name:expected;
   };
-  function enforce(){
-    const badge=document.querySelector(".header-meta .version");
-    if(badge&&badge.textContent.trim()!==LABEL){badge.textContent=LABEL;badge.title="업데이트 내역";}
-    return !!badge;
-  }
-  let bound=false;
-  function bindBadge(){
-    const header=document.querySelector(".header-meta");
-    if(!header||bound)return false;
-    bound=true;
-    const observer=new MutationObserver(()=>enforce());
-    observer.observe(header,{childList:true,subtree:true,characterData:true});
-    enforce();return true;
-  }
   function integrity(){
     const required=["tab-shop","tab-exp","tab-rebirth","mlModal","mlRegion","rpTableBackdrop",
       "changelogModal","viewModeBtn","rbStartDate","rbStartTime","rwsMonsterRegionRange","rwsOcrDmNotice"];
@@ -47,6 +33,8 @@
     if(!window.__RWS38_MONSTER_READY__||window.__RWS38_MONSTER_READY__.count!==154||window.__RWS38_MONSTER_READY__.regions.length!==14)missing.push("몬스터 등장지역 수정 데이터");
 
     if(!window.__RWS37_SP_PRICES_READY__)missing.push("SP 증가 RP 보정 데이터");
+    const statPrices=window.__RWS116_STAT_PRICES_READY__;
+    if(!statPrices||statPrices.totals.join(",")!=="255000,755000,2275000,4775000,44250000,119250000,194250000")missing.push("RP 상점 주스텟 환생코인 데이터");
     if(window.__RWS37_SP_PRICES_READY__ && (typeof DATA==="undefined"||DATA.pricing.sp.prices[24]!==1580))missing.push("SP +24 실측 RP");
     if(!window.__RWS36_OCR_INSTALLED__)missing.push("OCR 수치 인식 수정 모듈");
     const cards=Array.from(document.querySelectorAll("#shop .product"));
@@ -74,13 +62,12 @@
   let ready=false,tries=0;
   const init=setInterval(()=>{
     tries++;
-    bindBadge();enforce();
     const missing=integrity();
     if(!missing.length){
-      ready=true;window.__RWS45_READY__=true;window.__rwsLocalVerified=true;
+      ready=true;window.__RWS116_READY__=true;window.__RWS45_READY__=true;window.__rwsLocalVerified=true;
       $("rwsStaleNotice")?.remove();$("rwsBootHealth")?.remove();
       clearInterval(init);console.info("[RWS v11.6] All application modules ready");
-    }else if(tries>=240){clearInterval(init);errorBanner(missing);console.error("[RWS v11.6] Incomplete application modules:",missing)}
+    }else if(tries>=240){clearInterval(init);errorBanner(missing);console.error("[RWS v11.5] Incomplete application modules:",missing)}
   },100);
   let latestSeen=CURRENT,checking=false;
   async function versionFrom(url){
