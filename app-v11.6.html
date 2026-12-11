@@ -1353,11 +1353,10 @@ window.addLevel=addLevel;window.resetProduct=resetProduct;window.maxProduct=maxP
 function renderShop(){
   $("shop").innerHTML=products.map((p,i)=>{
     const x=itemInfo(p);
-    const tip=x.estimated?`<span class="tip-wrap"><button class="estimate-btn" onclick="event.stopPropagation();toggleTip(${i})">!</button><span id="ptip-${i}" class="tooltip"><b>추정 비용 포함</b><br>${x.method}${x.exact?`<br>실측: Lv.${x.exact}까지`:""}</span></span>`:"";
     return `<article class="product${p.locked?" locked":""}${x.estimated?" estimated":""}">
       <button class="lock" onclick="toggleLock(${i})">${p.locked?"🔒 잠금":"🔓 잠금"}</button>
       <div id="phelp-${i}" class="product-help-tip"><b>${p.name}</b><br>${PRODUCT_HELP[p.id]||"이 항목의 효과를 증가시키는 업그레이드입니다."}</div>
-      <div class="pvalue">${productValue(p)} ${tip}</div>
+      <div class="pvalue">${productValue(p)}</div>
       <div class="pimg"><img src="${p.icon}" alt=""></div>
       <div class="pname-row">
         <div class="pname">${p.name}</div>
@@ -1369,7 +1368,7 @@ function renderShop(){
         <button onclick="addLevel(${i},1)">+1</button><button onclick="addLevel(${i},10)">+10</button><button onclick="addLevel(${i},50)">+50</button>
         <button class="max" onclick="maxProduct(${i})">MAX</button><button class="reset" onclick="resetProduct(${i})">초기화</button>
       </div>
-      <div class="cost"><span>다음 Lv 필요 RP</span><strong>${x.next===null?"MAX":fmt(x.next)+" RP"+(x.nextEstimated?" !":"")}</strong></div>
+      <div class="cost"><span>다음 Lv 필요 RP</span><strong>${x.next===null?"MAX":fmt(x.next)+" RP"}</strong></div>
       <div class="cost"><span>소비 RP</span><strong>${fmt(x.cost)} RP</strong></div>
     </article>`;
   }).join("");
