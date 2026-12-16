@@ -31,6 +31,8 @@ for(const row of ORIGINAL_MONSTERS){
 }
 const monsters=[...MONSTER_REGISTRY.values()].sort((a,b)=>a.lv-b.lv||a.name.localeCompare(b.name,"ko"));
 for(const m of monsters)m.region=m.regions.filter(x=>x!=="미분류").join(" · ")||"미분류";
+// Shared canonical catalog for EXP measurement, OCR and level table.
+window.__RWS_MONSTER_CATALOG__=Object.freeze(monsters.map(m=>Object.freeze({name:m.name,level:m.lv})));
 window.__RWS38_MONSTER_STATS__=Object.fromEntries(REGIONS.map(region=>{
   const xs=monsters.filter(x=>x.regions.includes(region));
   return [region,xs.length?[Math.min(...xs.map(x=>x.lv)),Math.max(...xs.map(x=>x.lv)),xs.length]:[0,0,0]];
