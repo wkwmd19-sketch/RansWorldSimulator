@@ -6,8 +6,9 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const STORE='RWS_LOCAL_EXP_SPOTS_v1';
-  const RAW='1:달팽이|5:파란 달팽이|7:스포아|11:빨간 달팽이|13:스텀프|16:슬라임|18:돼지|22:주황버섯|24:다크 스텀프|28:리본돼지|30:옥토퍼스|34:초록버섯|36:버블링|40:엑스텀프|42:고스텀프|46:파란버섯|48:스티지|52:주니어 네키|54:뿔버섯|58:다크 엑스텀프|60:우드 마스크|64:좀비버섯|66:스톤 마스크|70:와일드보어|70:아이언보어|72:이블아이|76:페어리|78:리게이터|82:파이어보어|84:커즈아이|88:주니어 레이스|90:주니어 부기|94:루팡|96:콜드아이|100:좀비루팡|102:아이언 호그|106:스켈독|108:카파 드레이크|114:머미독|118:레이스|120:드레이크|124:크로코|126:스톤골렘|130:멜러디|132:스켈레톤 사병|137:다크 스톤골렘|139:믹스골렘|143:레드 드레이크|145:와일드카고|149:스켈레톤 장교|150:아이스 드레이크|154:다크 드레이크|156:타우로마시스|160:스켈레톤 지휘관|163:타우로스피어|166:주니어 스톤볼|169:스톤볼|172:아이스 스톤볼|175:파이어 스톤볼|178:리티|181:주니어 샐리온|184:주니어 라이오너|187:주니어 그류핀|190:다크 리티|193:스타픽시|196:주니어 페페|199:루나픽시|202:러스터픽시|205:샐리온|208:라이오너|211:그류핀|214:주니어 루이넬|217:루이넬|220:흰 모래토끼|223:갈색 모래토끼|226:주니어 카투스|229:벨라모아|232:모래 두더지|235:귀마개 프릴드|238:카투스|241:목도리 프릴드|244:로얄 카투스|247:미요캐츠|250:스콜피언|253:키요|256:모래난쟁이|259:붉은 모래난쟁이|262:모래거인|265:큐브슬라임|268:루모|271:트리플 루모|274:아이언 뮤테|277:강화된 아이언 뮤테|280:미스릴 뮤테|283:강화된 미스릴 뮤테|286:로이드|289:네오 휴로이드|292:호문|295:사이티|298:호문쿨루|301:D.로이|304:호문스큘러|309:주니어 예티|314:헥터|318:다크 주니어 예티|323:화이트팽|327:페페|331:다크 페페|336:예티|340:다크 예티|345:웨어울프|349:예티와 페페|354:다크 예티와 페페|358:라이칸스로프|363:설산의 마녀|367:쿨리 좀비|372:플라이아이|376:마이너 좀비|381:주니어 불독|385:파이어봄|390:불독|394:파이어독|400:브라운테니|406:라츠|412:북치는 토끼|418:처프|424:더키 패밀리|430:핑크테니|436:블랙 라츠|442:치크세이버|448:팬더테니|453:핑크세이버|460:장난감 목마|468:블록퍼스|475:스카이세이버|483:킹 블록퍼스|490:트위터|498:로보토이|505:블록골렘|513:마스터 로보|520:킹 블록골렘|529:티키|538:크로노스|547:틱톡|556:플래툰 크로노스|565:마스터 크로노스|576:버피|586:소울테니|597:레이지 버피|607:마스터 소울테니|618:버푼|628:클라크|639:딥 버푼|649:다크 클라크';
-const monsters=RAW.split('|').map(x=>{const i=x.indexOf(':');return {level:Number(x.slice(0,i)),name:x.slice(i+1)};});
+// Use the very same catalog as the monster level table; no second level list.
+const monsters=window.__RWS_MONSTER_CATALOG__||[];
+if(!monsters.length)console.error('[RWS] Shared monster catalog unavailable');
 const byName=new Map(monsters.map(x=>[x.name.replace(/\s/g,''),x]));
 const byLevel=new Map();
 for(const m of monsters){if(!byLevel.has(m.level))byLevel.set(m.level,[]);byLevel.get(m.level).push(m);}
@@ -45,7 +46,8 @@ function normalize(item){
  const perMinute=Number(item.perMinute)||Number(item.perHour)/60;
  if(!(Number.isFinite(perMinute)&&perMinute>0))return null;
  const char=Number(item.characterLv??item.playerLv);
- const ml=Number(item.monsterLevel);
+ const matched=getMonster(item.monsterName);
+ const ml=matched?.level??Number(item.monsterLevel);
  const endState=item.endState&&typeof item.endState==='object'?item.endState:null;
  return {
   id:String(item.id||'legacy-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),
