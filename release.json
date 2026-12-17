@@ -1,7 +1,7 @@
 {
-  "version": "11.6",
-  "released": "2026-12-11",
-  "name": "RWS v11.6",
-  "notes": "RP상점 주스텟 환생코인 필요량 수정 · 펫특성 예티펫 추가",
-  "entry": "app-v11.6.html"
+  "version": "11.7",
+  "released": "2026-12-17",
+  "name": "RWS v11.7",
+  "notes": "스킬 뽑기 기능 추가",
+  "entry": "app-v11.7.html"
 }
