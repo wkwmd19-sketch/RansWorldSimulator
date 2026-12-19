@@ -1,7 +1,7 @@
 {
-  "version": "11.7",
-  "released": "2026-12-17",
-  "name": "RWS v11.7",
-  "notes": "스킬 뽑기 기능 추가",
-  "entry": "app-v11.7.html"
+  "version": "11.8",
+  "released": "2026-12-19",
+  "name": "RWS v11.8",
+  "notes": "신규 몬스터 8종 레벨 정보 및 루돌프 펫 추가",
+  "entry": "app-v11.8.html"
 }
