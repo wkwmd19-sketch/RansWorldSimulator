@@ -1,7 +1,7 @@
 {
-  "version": "11.8",
-  "released": "2026-12-19",
-  "name": "RWS v11.8",
-  "notes": "신규 몬스터 8종 레벨 정보 및 루돌프 펫 추가",
-  "entry": "app-v11.8.html"
+  "version": "11.9",
+  "released": "2026-12-20",
+  "name": "RWS v11.9",
+  "notes": "레벨 당 획득 SP 증가 필요 RP 실측 및 추정 가격 보정",
+  "entry": "app-v11.9.html"
 }
