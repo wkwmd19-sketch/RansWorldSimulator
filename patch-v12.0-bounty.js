@@ -7,28 +7,29 @@ const all=window.__RWS_MONSTER_CATALOG__||[];
 const fmtExp=v=>{const e=Math.floor(v/1e8),m=Math.floor(v%1e8/1e4);return (e?e.toLocaleString("ko-KR")+"억":"")+(m?(e?" ":"")+m.toLocaleString("ko-KR")+"만":"")||v.toLocaleString("ko-KR");};
 function config(){
  const m=all.find(x=>x.level===+($("bountyMonster")?.value||0));
- const enabled=!!$("bountyDetails")?.open&&!!m&&Number($("rbLevel")?.value)<350;
- const done=document.querySelector('input[name="bountyStatus"]:checked')?.value==="done";
- return {enabled,m,done,repeat:!!$("bountyRepeat")?.checked,reward:m?.bountyExp||0};
+ const requested=!!$("bountyDetails")?.open&&Number($("rbLevel")?.value)<350;
+ const status=document.querySelector('input[name="bountyStatus"]:checked')?.value||"";
+ const ready=!!m&&!!status;
+ const enabled=requested&&ready,done=status==="done";
+ return {requested,ready,enabled,m,done,status,repeat:!!$("bountyRepeat")?.checked,reward:m?.bountyExp||0};
 }
-function mode(c){return !c.enabled?"미사용":c.repeat?(c.done?"내일부터 1일 1회":"오늘부터 1일 1회"):(c.done?"금일 완료 · 미반영":"금일 보상 1회");}
+function mode(c){return !c.enabled?"미사용":c.repeat?(c.done?"금일 완료 · 명일부터 1일 1회":"금일 보상 1회 · 명일부터 1일 1회"):(c.done?"금일 완료 · 미반영":"금일 보상 1회");}
 function update(){
  const c=config(),m=c.m,open=!!$("bountyDetails").open;
  $("bountySummary").textContent=open?"사용":"미사용";$("bountySummary").classList.toggle("used",open);
  $("bountyMasterSwitch").setAttribute("aria-checked",String(open));
  $("bountyReward").textContent=m?fmtExp(m.bountyExp)+" EXP":"-";
  $("bountyReward").title=m?m.bountyExp.toLocaleString("ko-KR")+" EXP":"";
- $("bountySource").textContent=m?(m.bountyMeasured?"실측 보상":"추정 보상")+" · 배율 미적용":"";
- $("bountySchedule").textContent=Number($("rbLevel").value)>=350?"최대 레벨에서는 신규 수배 보상을 반영하지 않습니다.":mode(c)+(c.enabled&&c.repeat?" · 00:00 기준 가정":"");
+ $("bountySchedule").textContent=Number($("rbLevel").value)>=350?"최대 레벨에서는 신규 수배 보상을 반영하지 않습니다.":c.repeat?"명일부터 1일 1회 적용 · 09:00 갱신":!c.ready?"":c.done?"금일 완료 · 보상 미반영":"금일 보상 1회 적용";
  $("bountyResult").hidden=!c.enabled;
  $("bountyResultMonster").textContent=m?"Lv."+m.level+" "+m.name:"-";
  $("bountyResultMode").textContent=mode(c);$("bountyResultReward").textContent=m?fmtExp(m.bountyExp)+" EXP":"-";
  $("bountyResultTotal").textContent="계산 전";
 }
-function loadMonsters(preferred){
+function loadMonsters(){
  const matching=all.filter(m=>m.bountyRegion===$("bountyRegion").value);
- $("bountyMonster").replaceChildren(...matching.map(m=>new Option("Lv."+m.level+" "+m.name,String(m.level))));
- if(matching.some(m=>m.level===preferred))$("bountyMonster").value=String(preferred);
+ $("bountyMonster").replaceChildren(new Option("몬스터 선택",""),...matching.map(m=>new Option("Lv."+m.level+" "+m.name,String(m.level))));
+ $("bountyMonster").value="";$("bountyMonster").disabled=!matching.length;
  update();
 }
 function render(c,rank){
@@ -40,8 +41,8 @@ function render(c,rank){
  $("bountyResultTotal").textContent=rank.bountyRuns?rank.bountyRuns+"회 · "+fmtExp(rank.bountyExp)+" EXP":"0 EXP";
 }
 window.RWSBounty={config,mode,render,fmtExp};
-$("bountyRegion").replaceChildren(...regions.map(r=>new Option(r,r)));
-$("bountyRegion").value="루디브리엄";loadMonsters(460);
+$("bountyRegion").replaceChildren(new Option("지역 선택",""),...regions.map(r=>new Option(r,r)));
+$("bountyRegion").value="";loadMonsters();
 $("bountyRegion").addEventListener("change",()=>loadMonsters());
 ["bountyMonster","bountyRepeat","rbLevel"].forEach(id=>$(id).addEventListener("change",update));
 document.querySelectorAll("input[name=bountyStatus]").forEach(e=>e.addEventListener("change",update));

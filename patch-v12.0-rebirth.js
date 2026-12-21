@@ -95,7 +95,7 @@
     const reward=bounty.reward;
     const queue=pq.enabled?(pq.currentRuns||[]).map(x=>Number(x.reward)):[],future=pq.enabled&&pq.futureEnabled?(pq.futureRuns||[]).map(x=>Number(x.reward)):[];
     let nextPq=future.length?+nextPartyQuestReset(now):Infinity;
-    const nextDay=(ms)=>{const d=new Date(ms);d.setHours(24,0,0,0);return +d;};
+    const nextDay=(ms)=>+nextPartyQuestReset(new Date(ms));
     let nextBounty=bounty.repeat?nextDay(t):Infinity;
     function grant(){left-=reward;bountyExp+=reward;bountyRuns++;}
     if(!bounty.done)grant();
@@ -250,6 +250,7 @@
     if(target!==null&&!(target>=cur&&target<=350))return setError("rbError","목표 Lv은 현재 Lv 이상 Lv.350 이하로 입력해 주세요.");
     if(target!==null&&target>max)max=target;max=clamp(max,cur+1,350);$("rbMaxLevel").value=max;
     const pqConfig=getPartyQuestConfig(),bountyConfig=window.RWSBounty?.config()||{enabled:false};
+    if(bountyConfig.requested&&!bountyConfig.ready)return setError("rbError","현상금 수배의 금일 완료 상태, 지역 및 몬스터를 선택해 주세요.");
     const pqError=validatePartyQuestConfig(pqConfig);
     if(pqError)return setError("rbError",pqError);
     const raw=progressRaw(cur,v,mode),mult=rpMultiplier(),currentRp=adjustedRp(cur,mult),currentCycle=currentRp/elapsed;
