@@ -1,7 +1,7 @@
 {
-  "version": "12.4",
+  "version": "13.0",
   "released": "2026-12-24",
-  "name": "RWS v12.4",
-  "notes": "칭호 계산기 화면 추가",
-  "entry": "app-v12.4.html"
+  "name": "RWS v13",
+  "notes": "컬렉션 별 칭호 보유 효과 데이터 수정 / 칭호 효율 계산기 기능 추가",
+  "entry": "app-v13.0.html"
 }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="color-scheme" content="dark">
-<title>RansWorldSimulator v12.4</title>
+<title>RansWorldSimulator v13</title>
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1020;color:#e1ebff;font-family:system-ui,"Noto Sans KR",sans-serif}
 .rws-route{text-align:center;max-width:510px;padding:24px}
@@ -18,13 +18,13 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b102
 <main class="rws-route">
 <h1>RansWorldSimulator</h1>
 <p id="routeStatus" role="status">최신 배포 파일을 확인하는 중...</p>
-<p><a href="./app-v12.4.html">v12.4로 직접 접속하기</a></p>
+<p><a href="./app-v13.0.html">v13로 직접 접속하기</a></p>
 </main>
 <script>
 (function RWSStableRouter(){
   "use strict";
   // This URL is a stable entry point. Each actual app release has an immutable filename.
-  const FALLBACK={version:"12.4",entry:"app-v12.4.html"};
+  const FALLBACK={version:"13.0",entry:"app-v13.0.html"};
   const $=id=>document.getElementById(id);
   const parse=v=>{const m=String(v||"").replace(/^v/i,"").match(/^(\d+)\.(\d+)(?:\.(\d+))?$/);return m?[+m[1],+m[1]===11?Number("0."+m[2]):+m[2],+(m[3]||0)]:null};
   const compare=(a,b)=>{const x=parse(a),y=parse(b);if(!x||!y)return 0;for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]-y[i];return 0};
@@ -61,13 +61,13 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b102
     let target=newest&&compare(newest.version,FALLBACK.version)>0?newest:FALLBACK;
     // Avoid routing to a release manifest before its versioned HTML reaches Pages.
     if(target.entry!==FALLBACK.entry&&!(await canServe(target.entry)))target=FALLBACK;
-    $("routeStatus").textContent="v"+target.version+" 독립 페이지로 이동 중...";
+    $("routeStatus").textContent="v"+target.version.replace(/\.0$/,"")+" 독립 페이지로 이동 중...";
     const url=new URL("./"+target.entry,location.href);
     location.replace(url.href);
   }
   route().catch(err=>{
     console.error("[RWS Router] Could not resolve release",err);
-    $("routeStatus").textContent="버전 확인에 실패했습니다. 아래 링크에서 v12.4 사이트를 직접 열어주세요.";
+    $("routeStatus").textContent="버전 확인에 실패했습니다. 아래 링크에서 v13 사이트를 직접 열어주세요.";
   });
 })();
 </script>

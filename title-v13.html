@@ -1,0 +1,812 @@
+<!doctype html><html lang="ko" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>칭호 효과 계산기</title><style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    .glass-card {
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 23, 42, 0.85);
+    }
+  </style><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans TC", Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.top-0{top:0px}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-5{margin-bottom:1.25rem}.mt-0\.5{margin-top:0.125rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-2{height:0.5rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-1\.5{height:0.375rem}.h-3{height:0.75rem}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-full{width:100%}.w-14{width:3.5rem}.w-3{width:0.75rem}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-x-1 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.25rem * var(--tw-space-x-reverse));margin-left:calc(0.25rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-3 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.75rem * var(--tw-space-x-reverse));margin-left:calc(0.75rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-800\/40{border-color:rgb(146 64 14 / 0.4)}.border-indigo-800\/40{border-color:rgb(55 48 163 / 0.4)}.border-purple-800\/40{border-color:rgb(107 33 168 / 0.4)}.border-sky-400\/40{border-color:rgb(56 189 248 / 0.4)}.border-sky-500\/30{border-color:rgb(14 165 233 / 0.3)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-700\/50{border-color:rgb(51 65 85 / 0.5)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-amber-500\/20{border-color:rgb(245 158 11 / 0.2)}.border-purple-500\/30{border-color:rgb(168 85 247 / 0.3)}.bg-amber-950\/40{background-color:rgb(69 26 3 / 0.4)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-indigo-950\/40{background-color:rgb(30 27 75 / 0.4)}.bg-purple-950\/40{background-color:rgb(59 7 100 / 0.4)}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-800\/70{background-color:rgb(30 41 59 / 0.7)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\/80{background-color:rgb(2 6 23 / 0.8)}.bg-amber-500\/10{background-color:rgb(245 158 11 / 0.1)}.bg-purple-900\/60{background-color:rgb(88 28 135 / 0.6)}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-gradient-to-tr{background-image:linear-gradient(to top right, var(--tw-gradient-stops))}.from-amber-300{--tw-gradient-from:#fcd34d var(--tw-gradient-from-position);--tw-gradient-to:rgb(252 211 77 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-blue-900\/90{--tw-gradient-from:rgb(30 58 138 / 0.9) var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 58 138 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-orange-200{--tw-gradient-to:rgb(254 215 170 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fed7aa var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-amber-400{--tw-gradient-to:#fbbf24 var(--tw-gradient-to-position)}.to-indigo-600{--tw-gradient-to:#4f46e5 var(--tw-gradient-to-position)}.to-indigo-900\/90{--tw-gradient-to:rgb(49 46 129 / 0.9) var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-1{padding:0.25rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.pb-12{padding-bottom:3rem}.pb-2{padding-bottom:0.5rem}.pt-1{padding-top:0.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.font-sans{font-family:"Noto Sans TC", Inter, sans-serif}.text-\[10px\]{font-size:10px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[11px\]{font-size:11px}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254 / var(--tw-text-opacity, 1))}.text-indigo-400{--tw-text-opacity:1;color:rgb(129 140 248 / var(--tw-text-opacity, 1))}.text-purple-200{--tw-text-opacity:1;color:rgb(233 213 255 / var(--tw-text-opacity, 1))}.text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-sky-100{--tw-text-opacity:1;color:rgb(224 242 254 / var(--tw-text-opacity, 1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-amber-500{accent-color:#f59e0b}.accent-indigo-500{accent-color:#6366f1}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-amber-500\/20{--tw-shadow-color:rgb(245 158 11 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:border-slate-700:hover{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.hover\:bg-amber-900\/60:hover{background-color:rgb(120 53 15 / 0.6)}.hover\:bg-indigo-500:hover{--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-900\/60:hover{background-color:rgb(49 46 129 / 0.6)}.hover\:bg-purple-900\/60:hover{background-color:rgb(88 28 135 / 0.6)}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-800:hover{--tw-bg-opacity:1;background-color:rgb(107 33 168 / var(--tw-bg-opacity, 1))}.hover\:text-indigo-300:hover{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.focus\:border-indigo-500:focus{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style><style>body{font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif!important}</style><style>
+html{color-scheme:dark}body{min-height:0!important;margin:0}
+.block{display:block}.mb\.0\.5{margin-bottom:.125rem}.mb-0\.5{margin-bottom:.125rem}.focus\:border-amber-500:focus{border-color:#f59e0b}
+#custom-config-modal:not(.hidden){position:fixed;align-items:center;padding-top:12px}
+#custom-config-modal>div{max-height:min(720px,85vh)}
+@media(max-width:600px){#custom-config-modal>div{max-height:600px}}
+</style><style>.raw-info{background:#121d30;border:1px solid #3d5977;border-radius:12px;padding:14px 16px;color:#c7d7ef;font-size:12px;line-height:1.65}
+.raw-info strong{color:#91c9ff}
+.raw-info p{margin:4px 0}
+.raw-info a{color:#9ccfff;text-decoration:underline;text-underline-offset:3px}
+.raw-rank-breakdown{border-top:1px solid #2b3a53;margin-top:10px;padding-top:10px;color:#c1d2e8;font-size:11px;min-height:105px}
+.raw-breakdown-title{display:flex;justify-content:space-between;color:#93a9c9;font-weight:700;margin-bottom:7px}
+.raw-stat{display:flex;justify-content:space-between;gap:5px;align-items:center;margin:4px 0}
+.raw-stat strong{color:#72e0b0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.raw-none{color:#8599b5;padding:5px 0}
+.raw-next{font-size:10px;line-height:1.4;color:#91b7e9;margin-top:8px;border-top:1px dashed #283850;padding-top:6px}
+.raw-data{background:#101a2a;border:1px solid #344760;border-radius:13px;padding:15px;color:#cfdef2}
+.raw-data summary{cursor:pointer;font-size:14px;font-weight:700}
+.raw-data p{font-size:12px;line-height:1.6;color:#a6b8d2;margin:10px 0}
+.raw-data-scroll{overflow:auto;border:1px solid #354962;border-radius:8px}
+#rawUnlockMatrix{border-collapse:collapse;width:100%;min-width:1160px;font-size:11px;text-align:center}
+#rawUnlockMatrix th,#rawUnlockMatrix td{padding:8px 5px;border-bottom:1px solid #2b3c54;border-right:1px solid #25364d;white-space:nowrap}
+#rawUnlockMatrix th{background:#1a2a40;color:#c1d4ed}
+#rawUnlockMatrix tbody th{position:sticky;left:0}
+.raw-col-finalDmg{color:#f2afda}.raw-col-skillDmg{color:#8be4ad}.raw-col-ignore{color:#ff8e93}.raw-col-meso{color:#f4d477}
+</style><style> .rws-title-line{display:flex;align-items:center;justify-content:flex-start;gap:8px;font-family:Inter,system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif}
+.rws-title-line h1{margin:0;color:#f7f9ff;font-size:22px;letter-spacing:-.02em;font-weight:700;line-height:1.3}
+#titleHelpOpen{width:26px;height:26px;border:1px solid #3b547a;border-radius:8px;background:#122039;color:#a9d0ff;font-weight:900;font-size:14px;padding:0;display:inline-grid;place-items:center;flex:0 0 26px;cursor:pointer}
+#titleHelpOpen:hover{background:#20385e;border-color:#6388bd;color:#fff}
+#titleHelp{width:min(640px,calc(100% - 28px));max-height:85vh;margin:auto;padding:0;border:1px solid #405979;box-shadow:0 20px 80px #020617b0;background:#121e31;color:#e5edf9;border-radius:16px;overflow:auto}
+#titleHelp::backdrop{background:#020617c9}
+#titleHelp .help-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid #33455e}
+#titleHelp h2{font-size:18px;font-weight:800;color:#eef5ff}
+#titleHelpClose{font-size:26px;line-height:1;padding:2px 8px;color:#aebed4;cursor:pointer}
+#titleHelp .help-body{padding:16px 22px;line-height:1.75;font-size:13px;color:#b8c9df}
+#titleHelp h3{font-size:14px;font-weight:750;color:#a9d3ff;margin:0 0 5px}
+#titleHelp p{margin-bottom:16px}#titleHelp p:last-child{margin-bottom:0}
+#titleHelp .help-footer{padding:12px 22px;border-top:1px solid #33455e;text-align:right}
+#titleHelpDone{padding:8px 24px;background:#2e5fa8;color:white;border-radius:8px;font-weight:700}
+#rpOptimizer{background:#121d30;border:1px solid #344a68;border-radius:16px;padding:21px;color:#e7effe;font-family:inherit;box-shadow:0 12px 35px #02061733}
+#rpOptimizer [hidden]{display:none!important}
+#rpOptimizer h2{font-size:18px;font-weight:800;line-height:1.35;margin:0 0 5px;color:#ecf4ff}
+#rpOptimizer p{font-size:13px;line-height:1.6;color:#aebfd7;margin:0}
+#rpOptimizer .opt-targets{margin:18px 0 14px;padding:0;border:0;min-width:0}
+#rpOptimizer legend,#rpOptimizer .opt-controls label{font-size:13px;font-weight:700;color:#c2d2e8}
+#rpOptimizer .opt-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:9px}
+#rpOptimizer .opt-choices label{display:flex;gap:7px;align-items:center;justify-content:center;padding:12px 6px;border:1px solid #34465e;background:#0c1728;border-radius:10px;font-size:13px;color:#b7c7da;font-weight:700;cursor:pointer;white-space:nowrap}
+#rpOptimizer .opt-choices label:has(input:checked){border-color:var(--stat);background:#1b2a41;color:var(--stat);box-shadow:inset 0 0 0 1px var(--stat)}
+#rpOptimizer input[type=radio]{accent-color:var(--stat);width:15px;height:15px;margin:0;flex:none}
+#rpOptimizer .opt-controls{display:flex;gap:10px;align-items:flex-end}
+#rpOptimizer .opt-controls label{flex:1;min-width:0;max-width:450px}
+#optBudget{display:block;width:100%;border:1px solid #435876;background:#0b1526;border-radius:9px;padding:11px 13px;margin-top:6px;font-size:17px;font-weight:700;color:#f1f6ff;font-variant-numeric:tabular-nums}
+#optBudget::placeholder{color:#8194ae;font-weight:500;font-size:14px}
+#rpOptimizer button{font-size:14px;font-weight:750;padding:12px 20px;border-radius:9px;cursor:pointer}
+#rpOptimizer .opt-btn{background:#326bc5;color:white;border:1px solid #6098e7;white-space:nowrap}
+#rpOptimizer .opt-btn:hover{background:#3f7dd4}
+#rpOptimizer button:disabled{opacity:.5;cursor:not-allowed}
+#rpOptimizer .opt-message{padding:10px 12px;border-radius:8px;background:#0c1526;margin-top:12px;border:1px solid #2a3d59;font-size:12px}
+#rpOptimizer .opt-message[data-kind=warn]{color:#f7cb84;border-color:#886a38}
+#rpOptimizer .opt-message[data-kind=ok]{color:#7ae2b2;border-color:#32665f}
+#rpOptimizer .opt-feature{margin-top:17px;padding:16px 18px;border:1px solid #477b8a;background:#122b36;border-radius:11px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#rpOptimizer .opt-feature span{font-size:12px;color:#c3d4e5}
+#rpOptimizer .opt-feature strong{display:block;font-size:27px;font-weight:800;color:#8debc2;font-variant-numeric:tabular-nums;line-height:1.3}
+#rpOptimizer .opt-focus-comparison{display:flex;align-items:center;gap:18px}
+#rpOptimizer .opt-focus-comparison b{display:block;color:#eef7ff;font-size:17px;font-weight:750;white-space:nowrap}
+#rpOptimizer .opt-focus-comparison .opt-arrow{font-size:20px;color:#88e5c3}
+#rpOptimizer .opt-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}
+#rpOptimizer .opt-summary>div{background:#0b1526;border:1px solid #2c405c;border-radius:10px;padding:12px;min-width:0}
+#rpOptimizer .opt-summary span{display:block;font-size:12px;color:#a9bad4;margin-bottom:5px}
+#rpOptimizer .opt-summary strong{font-size:clamp(15px,1.7vw,21px);font-weight:800;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#optUsed{color:#87c4ff}#optRemain{color:#80e7bd}
+#rpOptimizer .opt-result-title{font-size:15px;font-weight:800;color:#dfe9fc;margin:20px 0 9px}
+#rpOptimizer .opt-effects{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#rpOptimizer .opt-effects>div{background:#0e192a;border:1px solid #2e435d;border-radius:9px;padding:11px;min-width:0}
+#rpOptimizer .opt-effects>div.focused{border-color:#76b9d8;background:#182c3e}
+#rpOptimizer .opt-effects span{display:block;color:#b6c7dd;font-size:12px}
+#rpOptimizer .opt-effects strong{display:block;font-size:17px;color:#7ce5bb;font-weight:800;margin:5px 0}
+#rpOptimizer .opt-effects small{display:block;color:#c1d0e2;font-size:11px;line-height:1.5;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#rpOptimizer .opt-table-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#rpOptimizer .opt-check{font-size:12px;font-weight:500;color:#b4c7e0;display:flex;align-items:center;gap:6px}
+#rpOptimizer .opt-check input{accent-color:#559ff4}
+#rpOptimizer .opt-scroll{overflow:auto;border:1px solid #334967;border-radius:9px}
+#rpOptimizer .opt-table{width:100%;min-width:590px;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+#rpOptimizer .opt-table th{font-size:12px;background:#1b2b43;color:#b7cce8;text-align:right;padding:10px 11px;white-space:nowrap}
+#rpOptimizer .opt-table td{text-align:right;padding:11px;border-top:1px solid #283953;white-space:nowrap}
+#rpOptimizer .opt-table th:first-child,#rpOptimizer .opt-table td:first-child{text-align:left}
+#rpOptimizer .opt-table .opt-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+#rpOptimizer .opt-table .opt-target{color:#77e4b0;font-weight:750}
+#rpOptimizer .opt-table .opt-inactive{opacity:.62}
+#rpOptimizer .opt-table .opt-delta{color:#a4c8ec;font-size:11px;margin-left:7px}
+#rpOptimizer .opt-actions{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap}
+#rpOptimizer .opt-note{font-size:12px}
+#rpOptimizer .opt-secondary{border:1px solid #5275a1;color:#c3ddff;background:#1a314c}
+#rpOptimizer input:focus-visible,#rpOptimizer button:focus-visible,#titleHelp button:focus-visible,#titleHelpOpen:focus-visible{outline:2px solid #9ac6ff;outline-offset:3px}
+@media(max-width:850px){#rpOptimizer .opt-choices,#rpOptimizer .opt-effects{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:500px){#rpOptimizer{padding:15px}#rpOptimizer .opt-choices,#rpOptimizer .opt-effects{grid-template-columns:repeat(2,minmax(0,1fr))}#rpOptimizer .opt-choices label{justify-content:flex-start;padding:11px 8px;font-size:12px}#rpOptimizer .opt-controls{flex-direction:column;align-items:stretch}#rpOptimizer .opt-controls label{max-width:none}#rpOptimizer .opt-summary{grid-template-columns:1fr 1fr}#rpOptimizer .opt-summary>div:last-child{grid-column:1/-1}#rpOptimizer .opt-focus-comparison{gap:9px}#rpOptimizer .opt-focus-comparison b{font-size:14px}#rpOptimizer .opt-secondary{width:100%}#rpOptimizer .opt-table-head{align-items:flex-start}#rpOptimizer .opt-feature{padding:12px}}
+</style><style>#tab-content-cards{gap:12px;align-items:start}
+.rank-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:14px;border-radius:13px;background:#101b2d;border:1px solid #34435b;color:#dbe8f8;transition:background .15s,border-color .15s}
+.rank-card[data-unlocked="false"]{background:#111924;border-color:#2a3442}
+.rank-card-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.rank-card-head h3{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:750;line-height:1.3;white-space:nowrap;color:#edf3fc}
+.rank-dot{display:block;width:9px;height:9px;border-radius:50%;background:var(--rank-tone);flex:none}
+.rank-card[data-unlocked="false"] .rank-dot{filter:grayscale(.85);opacity:.7}
+.rank-card[data-unlocked="false"] .rank-card-head h3{color:#b7c1d0}
+.rank-mult{font-weight:700;font-size:11px;color:#e8bb6e;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rank-card [hidden]{display:none!important}
+.rank-card[data-unlocked="false"] .rank-mult,.rank-card[data-unlocked="false"] .rank-boost-control{display:none!important}
+.rank-card[data-unlocked="false"] .rank-card-head h3{color:#b7c1d0}
+.rank-card[data-unlocked="false"] .raw-rank-breakdown{background:#1a2433;border:0;border-radius:8px;padding:11px 10px;flex:none}
+.rank-card[data-unlocked="false"] .raw-breakdown-title{margin:0 0 6px}
+.rank-card[data-unlocked="false"] .rank-locked-copy{line-height:1.45}
+.rank-card[data-unlocked="false"] .raw-next{color:#a6b1c1;line-height:1.45}
+.rank-control{display:flex;flex-direction:column;gap:7px}
+.rank-control-head{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px;color:#c0cde0;line-height:1.3}
+.rank-number{display:flex;align-items:center;gap:3px;flex:none;font-size:12px;padding:3px 6px;border:1px solid #3b4d66;border-radius:7px;background:#0b1322;font-variant-numeric:tabular-nums;font-weight:700}
+.rank-number input{width:36px;padding:0;background:transparent;color:inherit;text-align:right;font:inherit;font-size:13px;appearance:textfield;-moz-appearance:textfield}
+.rank-number input::-webkit-inner-spin-button,.rank-number input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.rank-number:focus-within{outline:2px solid #93b8ed;outline-offset:2px}
+.rank-number input:focus{outline:none}
+.rank-number-avatar{color:#adb7ff}.rank-number-boost{color:#f7cc80}
+.rank-range{width:100%;height:14px;margin:0;cursor:pointer;appearance:none;background:transparent;color:#8b91f2}
+.rank-boost-range{color:#eeb65c}
+.rank-range::-webkit-slider-runnable-track{height:4px;background:#324058;border-radius:99px}
+.rank-range::-moz-range-track{height:4px;background:#324058;border-radius:99px}
+.rank-range::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:currentColor;margin-top:-4.5px}
+.rank-range::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:currentColor}
+.rank-range:focus-visible{outline:2px solid #9bb7e7;outline-offset:3px;border-radius:5px}
+.rank-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.rank-presets button{border:1px solid #344157;background:#1a2637;color:#b7c4d6;border-radius:6px;padding:4px 2px;font-size:11px;line-height:1.35;white-space:nowrap;cursor:pointer;font-weight:600}
+.rank-presets button[data-selected="true"]{background:#443624;border-color:#8b6838;color:#ffda91}
+.rank-presets button:hover{border-color:#8b97ac}
+.rank-presets button:focus-visible{outline:2px solid #9bb7e7;outline-offset:2px}
+.rank-card .raw-rank-breakdown{margin-top:0;padding-top:10px;border-top:1px solid #2e3d53;min-height:0;flex:1;font-size:12px}
+.rank-card .raw-breakdown-title{color:#a7b9d3;font-size:12px;margin-bottom:6px}
+.rank-card .raw-stat{margin:3px 0;gap:5px;font-size:12px;color:#c7d5e8}
+.rank-card .raw-stat strong{font-size:12px;font-weight:750}
+.rank-card .raw-next{margin-top:7px;padding-top:6px;font-size:11px;color:#9cb3d0;line-height:1.4}
+.rank-card[data-unlocked="false"] .raw-rank-breakdown{border-color:#2b3645}
+.rank-locked-status{display:inline-flex;align-items:center;gap:7px;color:#c4ccd8;font-weight:750}
+.rank-lock-icon{position:relative;display:inline-block;width:15px;height:12px;border:1.6px solid #aeb9c9;border-radius:3px;flex:0 0 15px;margin-top:4px;background:#344050}
+.rank-lock-icon::before{content:"";position:absolute;width:8px;height:7px;top:-7px;left:50%;transform:translateX(-50%);border:1.6px solid #aeb9c9;border-bottom:0;border-radius:6px 6px 0 0}
+.rank-lock-icon::after{content:"";position:absolute;width:2px;height:4px;top:3px;left:50%;transform:translateX(-50%);border-radius:1px;background:#aeb9c9}
+.rank-locked-copy{font-size:12px;color:#a6b1c1}
+.rank-locked-copy strong{color:#d1d9e4;font-weight:750}
+.rank-card[data-unlocked="false"] .raw-next{border-top:0;margin-top:5px;padding-top:0;color:#8c9aaf}
+@media(max-width:600px){.rank-card{padding:12px;gap:10px}.rank-card-head h3{font-size:14px}.rank-presets button{font-size:11px}}
+</style><style>
+.rws-embedded body{background:transparent!important}
+.rws-embedded header{position:static!important;background:transparent!important;border-bottom:0!important;backdrop-filter:none!important}
+.rws-embedded header>div{max-width:none;padding:4px 0 0!important}
+.rws-embedded main{max-width:none;padding-left:0!important;padding-right:0!important;margin-top:14px!important}
+.rws-embedded #titleHelp{position:fixed;top:var(--rws-visible-top,18px);bottom:auto;left:0;right:0;margin:0 auto;max-height:var(--rws-visible-max,85vh)}
+.rws-embedded #custom-config-modal:not(.hidden){align-items:flex-start;padding-top:var(--rws-visible-top,18px)}
+.rws-embedded #custom-config-modal>div{max-height:var(--rws-visible-max,85vh)}
+.rws-embedded #custom-config-modal{z-index:100}
+</style></head><body class="bg-slate-950 text-slate-100 font-sans min-h-screen pb-12 antialiased">
+
+  <!-- Header Banner -->
+  <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-50 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="rws-title-line">
+        <h1>칭호 효과 계산기</h1>
+        <button id="titleHelpOpen" class="section-help-btn" type="button" aria-label="칭호 효과 계산기 도움말" aria-controls="titleHelp" title="도움말">?</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 mt-6 space-y-6">
+
+    <div class="raw-info">
+      <p><strong>해금 기준:</strong> 각 컬렉션 등급에서 아바타를 10개 보유할 때마다 해당하는 능력치가 해금됩니다.</p>
+      <p><a href="https://sites.google.com/view/ransmaple-dress-/full-page-embed" target="_blank" rel="noopener noreferrer">원작자 : Discord 'sung'</a><br>이 탭의 기능은 원작자 Sung님이 제작한 사이트 및 데이터를 기반으로 하였습니다.</p>
+    </div>
+    <!-- Top Dashboard Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Left Panel: Total Stats -->
+      <div class="lg:col-span-5 flex flex-col">
+        <div class="glass-card rounded-2xl p-5 border border-sky-500/30 shadow-2xl flex-1 flex flex-col justify-between">
+          <div>
+            <div class="bg-gradient-to-r from-blue-900/90 to-indigo-900/90 border border-sky-400/40 rounded-xl py-2.5 px-4 text-center mb-5 shadow">
+              <span class="text-base font-extrabold tracking-widest text-sky-100">총 보유 효과</span>
+            </div>
+
+            <div class="space-y-3 font-bold text-sm sm:text-base">
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/50">
+                <span class="text-slate-300 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" aria-hidden="true" class="lucide lucide-trending-up w-4 h-4 text-sky-400"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg>경험치 획득량</span>
+                <span class="text-sky-400 font-mono text-base sm:text-lg text-right" id="stat-exp">+0.000%</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/50">
+                <span class="text-slate-300 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="swords" aria-hidden="true" class="lucide lucide-swords w-4 h-4 text-purple-400"><path d="m13 19 6-6"></path><path d="M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5"></path><path d="m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586"></path><path d="m16 16 4 4"></path><path d="m19 21 2-2"></path><path d="m5 14 4 4"></path><path d="m5 21-2-2"></path><path d="M7.5 16.5 4 20"></path></svg>최종 데미지</span>
+                <span class="text-purple-400 font-mono text-base sm:text-lg text-right" id="stat-finalDmg">+0.000%</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/50">
+                <span class="text-slate-300 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="zap" aria-hidden="true" class="lucide lucide-zap w-4 h-4 text-emerald-400"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"></path></svg>모든 스킬 데미지</span>
+                <span class="text-emerald-400 font-mono text-base sm:text-lg text-right" id="stat-skillDmg">+0.000%</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/50">
+                <span class="text-slate-300 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-alert" aria-hidden="true" class="lucide lucide-shield-alert w-4 h-4 text-rose-400"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>몬스터 레벨차 패널티 무시</span>
+                <span class="text-rose-400 font-mono text-base sm:text-lg text-right" id="stat-ignore">+0.000%</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/50">
+                <span class="text-slate-300 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="coins" aria-hidden="true" class="lucide lucide-coins w-4 h-4 text-amber-400"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"></path><path d="M15 6h1v4"></path><path d="m6.134 14.768.866-.5 2 3.464"></path><circle cx="16" cy="8" r="6"></circle></svg>메소 획득량</span>
+                <span class="text-amber-400 font-mono text-base sm:text-lg text-right" id="stat-meso">+0.000%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+            <span class="text-slate-300 font-medium">현재 개별 증폭률 합계</span>
+            <span id="boost-sum-badge" class="font-mono font-bold text-amber-400">+0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Controls & Presets -->
+      <div class="lg:col-span-7 space-y-4">
+        
+        <div class="glass-card rounded-2xl p-5 border border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sliders" aria-hidden="true" class="lucide lucide-sliders w-4 h-4 text-amber-400"><path d="M10 8h4"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M17 16h4"></path><path d="M19 12V3"></path><path d="M19 21v-5"></path><path d="M3 14h4"></path><path d="M5 10V3"></path><path d="M5 21v-7"></path></svg>
+              빠른 설정 및 프리셋
+            </h2>
+            <button onclick="openCustomConfigModal()" class="text-xs text-indigo-400 hover:text-indigo-300 font-medium flex items-center gap-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="settings" aria-hidden="true" class="lucide lucide-settings w-3.5 h-3.5"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              <span>현재 칭호 직접 설정</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button onclick="applyPreset('reset0')" class="p-2.5 bg-slate-900/80 hover:bg-slate-800 border border-slate-800 rounded-xl text-left transition">
+              <div class="text-xs font-semibold text-slate-300">초기화</div>
+              <p class="text-[10px] text-slate-400 mt-0.5">전체 0개 (증폭 0%)</p>
+            </button>
+            <button onclick="applyPreset('full110_0')" class="p-2.5 bg-indigo-950/40 hover:bg-indigo-900/60 border border-indigo-800/40 rounded-xl text-left transition">
+              <div class="text-xs font-semibold text-indigo-200">전체 110개 (0%)</div>
+              <p class="text-[10px] text-slate-400 mt-0.5">경험치 298.650% / 최종 데미지 119.700%</p>
+            </button>
+            <button onclick="applyPreset('full110_40')" class="p-2.5 bg-amber-950/40 hover:bg-amber-900/60 border border-amber-800/40 rounded-xl text-left transition">
+              <div class="text-xs font-semibold text-amber-200">전체 110개 (+40%)</div>
+              <p class="text-[10px] text-slate-400 mt-0.5">경험치 418.110% / 최종 데미지 167.580%</p>
+            </button>
+            <button onclick="applyPreset('full110_150')" class="p-2.5 bg-purple-950/40 hover:bg-purple-900/60 border border-purple-800/40 rounded-xl text-left transition">
+              <div class="text-xs font-semibold text-purple-200">전체 110개 (+150%)</div>
+              <p class="text-[10px] text-slate-400 mt-0.5">최대 2.5배 증폭</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 border border-slate-800 space-y-4">
+          <h2 class="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layers" aria-hidden="true" class="lucide lucide-layers w-4 h-4 text-indigo-400"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>
+            전체 일괄 설정
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800 space-y-2">
+              <div class="flex justify-between items-center text-xs">
+                <span class="text-slate-300 font-medium">전체 아바타 보유량 설정</span>
+                <span class="text-indigo-400 font-bold font-mono" id="global-level-val">0개</span>
+              </div>
+              <input type="range" min="0" max="110" step="1" value="0" id="global-level-slider" oninput="setGlobalLevel(this.value)" class="w-full accent-indigo-500 bg-slate-700 h-2 rounded-lg cursor-pointer">
+            </div>
+
+            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800 space-y-2">
+              <div class="flex justify-between items-center text-xs">
+                <span class="text-slate-300 font-medium">전체 증폭률 설정</span>
+                <span class="text-amber-400 font-bold font-mono" id="global-booster-val">+0%</span>
+              </div>
+              <input type="range" min="0" max="150" step="1" value="0" id="global-booster-slider" oninput="setGlobalBooster(this.value)" class="w-full accent-amber-500 bg-slate-700 h-2 rounded-lg cursor-pointer">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+<section id="rpOptimizer" class="opt-panel" aria-labelledby="optTitle">
+  <div class="opt-head"><div><h2 id="optTitle">칭호 효과 증폭 효율 계산기</h2><p>현재 보유 상태를 기준으로, 보유 RP 내에서 선택한 능력치를 가장 많이 높이는 조합을 추천합니다.</p></div></div>
+  <fieldset class="opt-targets"><legend>중점 능력치 선택</legend>
+    <div class="opt-choices">
+      <label style="--stat:#7dd3fc"><input type="radio" name="optStat" value="exp" checked><span>경험치 획득량</span></label>
+      <label style="--stat:#c4b5fd"><input type="radio" name="optStat" value="finalDmg"><span>최종 데미지</span></label>
+      <label style="--stat:#6ee7b7"><input type="radio" name="optStat" value="skillDmg"><span>모든 스킬 데미지</span></label>
+      <label style="--stat:#fda4af"><input type="radio" name="optStat" value="ignore"><span>패널티 무시</span></label>
+      <label style="--stat:#fcd34d"><input type="radio" name="optStat" value="meso"><span>메소 획득량</span></label>
+    </div>
+  </fieldset>
+  <div class="opt-controls">
+    <label for="optBudget">추가 사용 가능 RP<input id="optBudget" type="text" inputmode="numeric" placeholder="환생코인 보유량 입력" maxlength="22" autocomplete="off"></label>
+    <button type="button" class="opt-btn" id="optCalculate">효율 계산</button>
+  </div>
+  <p id="optMessage" role="status" aria-live="polite" class="opt-message">각 등급의 아바타 보유량과 현재 증폭률을 설정한 뒤 계산해 주세요.</p>
+  <div id="optResult" hidden>
+    <div class="opt-feature"><div><span id="optFocusName">중점 능력치</span><strong id="optFocusGain">+0.000%p</strong></div><div class="opt-focus-comparison"><span>현재 <b id="optFocusBefore"></b></span><span class="opt-arrow">→</span><span>추천 적용 후 <b id="optFocusAfter"></b></span></div></div>
+    <div class="opt-summary">
+      <div><span>예상 사용 RP</span><strong id="optUsed">-</strong></div>
+      <div><span>남은 RP</span><strong id="optRemain">-</strong></div>
+      <div><span>추천 등급</span><strong id="optCount">-</strong></div>
+    </div>
+    <div class="opt-result-title">총 보유 효과 변화</div>
+    <div class="opt-effects" id="optEffects"></div>
+    <div class="opt-result-title opt-table-head"><span>등급별 추천 증폭률</span><label class="opt-check"><input id="optOnlyInvest" type="checkbox" checked> 추천 등급만 보기</label></div>
+    <div class="opt-scroll"><table class="opt-table">
+      <thead><tr><th>칭호 등급</th><th>보유 아바타</th><th>현재 → 추천 증폭률</th><th>중점 능력치 증가</th><th>필요 RP</th></tr></thead>
+      <tbody id="optRows"></tbody>
+    </table></div>
+    <div class="opt-actions"><p id="optFoot" class="opt-note">실제 게임에는 영향을 주지 않는 시뮬레이션입니다.</p><button type="button" class="opt-secondary" id="optApply">추천 증폭률 적용</button></div>
+  </div>
+</section>
+
+    <!-- Section Title & 4/4/4/3 Grid Container -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+        <h2 class="text-base font-bold text-slate-200 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layout-grid" aria-hidden="true" class="lucide lucide-layout-grid w-5 h-5 text-indigo-400"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>
+          등급별 컬렉션 칭호
+        </h2>
+        <span class="text-xs text-slate-400">총 15개 등급</span>
+      </div>
+
+      <div id="tab-content-cards" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      </div>
+    </div>
+
+      <details class="raw-data"><summary>해금 옵션 원본 데이터표 (15개 등급)</summary><p>각 단계 공통 경험치 +1.810%. 아래 표는 해당 단계의 두 번째 옵션입니다. 원본 수치를 그대로 사용하며, 계산 결과는 소수점 넷째 자리에서 반올림하여 셋째 자리까지 표시합니다.</p><div class="raw-data-scroll"><table id="rawUnlockMatrix"></table></div></details>
+  </main>
+
+  <!-- Modal: Custom Configuration Modal -->
+  <div id="custom-config-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl border border-slate-700 bg-slate-900 max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-slate-800 flex justify-between items-center">
+        <h3 class="font-bold text-slate-100 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="edit-3" aria-hidden="true" class="lucide lucide-edit-3 w-5 h-5 text-indigo-400"><path d="M13 21h8"></path><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path></svg>
+          현재 칭호 설정 직접 입력 및 관리
+        </h3>
+        <button onclick="closeCustomConfigModal()" class="text-slate-400 hover:text-slate-200 p-1 rounded-lg hover:bg-slate-800">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 flex-1">
+        <p class="text-xs text-slate-400">
+          각 등급별 아바타 보유량(0~110개) 및 증폭률(0~150%)을 아래에 입력하세요.
+        </p>
+        <div id="custom-input-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+      </div>
+
+      <div class="p-4 border-t border-slate-800 bg-slate-950/80 flex justify-end gap-2">
+        <button onclick="closeCustomConfigModal()" class="px-4 py-2 text-xs bg-slate-800 text-slate-300 rounded-xl hover:bg-slate-700">취소</button>
+        <button onclick="applyCustomModalInputs()" class="px-5 py-2 text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl shadow">현재 설정 적용</button>
+      </div>
+    </div>
+  </div>
+
+<dialog id="titleHelp" aria-labelledby="titleHelpHeading">
+  <div class="help-head"><h2 id="titleHelpHeading">칭호 효과 계산기 도움말</h2><button type="button" id="titleHelpClose" aria-label="닫기">×</button></div>
+  <div class="help-body">
+    <h3>1. 현재 칭호 설정</h3><p>15개 컬렉션 등급별 보유 아바타 수량(0~110개)과 현재 효과 증폭률(0~150%)을 입력하세요. 일괄 설정과 프리셋도 사용할 수 있습니다.</p>
+    <h3>2. 해금 효과와 총 보유 효과</h3><p>각 컬렉션에서 아바타 10개마다 경험치 획득량과 지정된 능력치 한 종류가 해금됩니다. 미해금 상태(0~9개)에서는 카드에 아바타 보유량만 표시되며, 10개를 보유하면 효과 증폭 설정과 해금 효과가 나타납니다. 하단 원본 데이터표에서 단계별 옵션을 확인할 수 있습니다. 해금 효과의 합계에 각 등급의 증폭 배율을 곱해 5종의 총 보유 효과를 표시합니다.</p>
+    <h3>3. 칭호 효과 증폭 효율 계산기</h3><p>중점 능력치 한 가지를 선택하고 추가 사용 가능한 RP를 입력하세요. 현재 칭호 상태를 유지하면서 선택한 능력치의 증가량을 최대화하는 증폭률 조합을 계산합니다. 모든 등급의 다음 증폭 1% 비용은 60,000 × (현재 증폭률 + 1) RP입니다. 동일한 증가량이면 비용이 적은 조합을 추천하며, 해당 능력치가 해금되지 않았거나 최대 증폭률인 등급은 제외합니다.</p>
+    <h3>4. 결과 확인 및 적용</h3><p>추천 조합과 필요 RP, 남은 RP, 모든 능력치의 예상 변화량을 확인하세요. '추천 증폭률 적용'을 누르면 계산기에서만 증폭률과 남은 예산이 갱신됩니다. 실제 게임에는 영향을 주지 않습니다. 입력 상태를 변경하면 기존 추천 결과는 초기화됩니다.</p>
+    <h3>5. 수치 표시 및 데이터</h3><p>소수점 넷째 자리에서 반올림하여 셋째 자리까지 표시합니다. 중간 계산은 반올림하지 않습니다. 해금 데이터는 Sung님이 제공한 표를 사용하며, 증폭 계산은 기초 효과 × (1 + 증폭률/100)를 기준으로 합니다. 게임 내부 정밀도 및 증폭 계산 방식은 추가 실측 검증이 필요합니다.</p>
+  </div>
+  <div class="help-footer"><button type="button" id="titleHelpDone">확인</button></div>
+</dialog>
+
+  <script>
+    const RANKS = [
+      { id: 'normal', name: '노멀', color: '#9e9e9e' },
+      { id: 'magic', name: '매직', color: '#2196f3' },
+      { id: 'rare', name: '레어', color: '#9c27b0' },
+      { id: 'epic', name: '에픽', color: '#e91e63' },
+      { id: 'unique', name: '유니크', color: '#ff9800' },
+      { id: 'legendary', name: '레전드리', color: '#4caf50' },
+      { id: 'imperial', name: '임페리얼', color: '#00bcd4' },
+      { id: 'master', name: '마스터', color: '#ff5722' },
+      { id: 'arcane', name: '아케인', color: '#3f51b5' },
+      { id: 'secret', name: '미스틱', color: '#673ab7' },
+      { id: 'heaven', name: '헤븐', color: '#009688' },
+      { id: 'divine', name: '디바인', color: '#ffc107' },
+      { id: 'ultimate', name: '얼티밋', color: '#e040fb' },
+      { id: 'royal', name: '로얄', color: '#ff4081' },
+      { id: 'eternal', name: '이터널', color: '#7c4dff' }
+    ];
+
+
+    const state = {
+      ranks: RANKS.map(() => ({ level: 0, booster: 0 }))
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyPreset('reset0');
+      renderCards();
+      renderRawTable();
+      updateUI();
+    });
+
+    function applyPreset(type) {
+      if (type === 'reset0') {
+        state.ranks.forEach(r => { r.level = 0; r.booster = 0; });
+        document.getElementById('global-level-slider').value = 0;
+        document.getElementById('global-level-val').innerText = '0개';
+        document.getElementById('global-booster-slider').value = 0;
+        document.getElementById('global-booster-val').innerText = '+0%';
+      } else if (type === 'full110_0') {
+        state.ranks.forEach(r => { r.level = 110; r.booster = 0; });
+        document.getElementById('global-level-slider').value = 110;
+        document.getElementById('global-level-val').innerText = '110개';
+        document.getElementById('global-booster-slider').value = 0;
+        document.getElementById('global-booster-val').innerText = '+0%';
+      } else if (type === 'full110_40') {
+        state.ranks.forEach(r => { r.level = 110; r.booster = 40; });
+        document.getElementById('global-level-slider').value = 110;
+        document.getElementById('global-level-val').innerText = '110개';
+        document.getElementById('global-booster-slider').value = 40;
+        document.getElementById('global-booster-val').innerText = '+40%';
+      } else if (type === 'full110_150') {
+        state.ranks.forEach(r => { r.level = 110; r.booster = 150; });
+        document.getElementById('global-level-slider').value = 110;
+        document.getElementById('global-level-val').innerText = '110개';
+        document.getElementById('global-booster-slider').value = 150;
+        document.getElementById('global-booster-val').innerText = '+150%';
+      }
+      updateUI();
+    }
+
+    function setGlobalLevel(val) {
+      const lvl = clampInt(val,110);
+      document.getElementById('global-level-val').innerText = `${lvl}개`;
+      state.ranks.forEach(r => r.level = lvl);
+      updateUI();
+    }
+
+    function setGlobalBooster(val) {
+      const boost = clampInt(val,150);
+      document.getElementById('global-booster-val').innerText = `+${boost}%`;
+      state.ranks.forEach(r => r.booster = boost);
+      updateUI();
+    }
+
+    function updateRankValue(index, field, value) {
+      let numVal = clampInt(value,field === 'level' ? 110 : 150);
+      if (field === 'booster') numVal = Math.min(150, Math.max(0, numVal));
+      if (field === 'level') numVal = Math.min(110, Math.max(0, numVal));
+      state.ranks[index][field] = numVal;
+      updateUI();
+    }
+
+    // Sung님 제공 원본 표: 10개 단위 해금, 각 단계 경험치 +1.810% 및 두 번째 옵션.
+    // 원본의 두 자리 소수 데이터를 0.01% 단위 정수로 보존한다.
+    const OPTION_CENTS = Object.freeze({exp:181, finalDmg:285, skillDmg:2439, ignore:24, meso:1463});
+    const OPTION_LABEL = {exp:'경험치 획득량', finalDmg:'최종 데미지', skillDmg:'모든 스킬 데미지', ignore:'패널티 무시', meso:'메소 획득량'};
+    const OPTION_SHORT = {exp:'경험치', finalDmg:'최종 데미지', skillDmg:'스킬 데미지', ignore:'패널티 무시', meso:'메소'};
+    const OPTION_CYCLE = ['finalDmg','skillDmg','ignore','meso'];
+    const STAT_ORDER = ['exp','finalDmg','skillDmg','ignore','meso'];
+    const emptyStats = () => Object.fromEntries(STAT_ORDER.map(key=>[key,0]));
+    // 각 열의 11개 해금 단계. 노멀/매직/레어/에픽부터 4등급씩 반복.
+    const TITLE_UNLOCK_DATA = RANKS.map((rank, idx)=>Array.from({length:11},(_,step)=>({
+      count:(step+1)*10,
+      options:{exp:OPTION_CENTS.exp,[OPTION_CYCLE[(step-idx%4+4)%4]]:OPTION_CENTS[OPTION_CYCLE[(step-idx%4+4)%4]]}
+    })));
+    const clampInt = (v,max)=>Math.min(max,Math.max(0,Math.trunc(Number(v)||0)));
+
+    function calculateRankStats(rankIdx, count, boost) {
+      const raw=emptyStats(),scaled=emptyStats();
+      for(const unlock of TITLE_UNLOCK_DATA[rankIdx]){
+        if(unlock.count>clampInt(count,110))break;
+        for(const [key,value] of Object.entries(unlock.options))raw[key]+=value;
+      }
+      // 가정: 표시된 기초 효과에 해당 등급 증폭 배율을 곱한다.
+      // 0.0001% 단위 정수로 계산하고 합계에서만 소수점을 변환한다.
+      for(const key of STAT_ORDER)scaled[key]=raw[key]*(100+clampInt(boost,150));
+      return {raw,scaled};
+    }
+
+    function calculateTotalStats() {
+      const totalUnits=emptyStats();
+      let totalBoostSum=0;
+      RANKS.forEach((_,idx)=>{
+        const r=state.ranks[idx];
+        const {scaled}=calculateRankStats(idx,r.level,r.booster);
+        for(const key of STAT_ORDER)totalUnits[key]+=scaled[key];
+        if(r.level>=10)totalBoostSum+=r.booster;
+      });
+      return {totals:Object.fromEntries(STAT_ORDER.map(key=>[key,totalUnits[key]/10000])),totalUnits,totalBoostSum};
+    }
+
+    function formatStatValue(key,units) {
+      // 0.0001% 정수에서 4번째 소수 자리를 반올림해 0.001% 단위로 표시.
+      const milli = Math.floor((units+5)/10);
+      return '+'+(milli/1000).toLocaleString('ko-KR',{minimumFractionDigits:3,maximumFractionDigits:3})+'%';
+    }
+
+    function renderRankBreakdown(idx) {
+      const host=document.getElementById('rank-breakdown-'+idx);if(!host)return;
+      const r=state.ranks[idx], count=clampInt(r.level,110), {raw,scaled}=calculateRankStats(idx,count,r.booster);
+      const unlocked=Math.floor(count/10),card=document.getElementById('rank-card-'+idx);
+      if(card)card.dataset.unlocked=String(unlocked>0);
+      const boostControl=document.getElementById('rank-boost-control-'+idx);
+      const rankMult=document.getElementById('card-mult-'+idx);
+      if(boostControl)boostControl.hidden=unlocked===0;
+      if(rankMult)rankMult.hidden=unlocked===0;
+      for(const id of ['card-boost-'+idx,'card-boost-num-'+idx]){
+        const input=document.getElementById(id);if(input)input.disabled=unlocked===0;
+      }
+      for(const n of [0,50,100,150]){
+        const btn=document.getElementById('rank-preset-'+idx+'-'+n);
+        if(btn){btn.disabled=unlocked===0;btn.dataset.selected=String(r.booster===n);btn.setAttribute?.('aria-pressed',String(r.booster===n));}
+      }
+      const upcoming=TITLE_UNLOCK_DATA[idx][unlocked];
+      if(!unlocked){
+        host.innerHTML='<div class="raw-breakdown-title"><span class="rank-locked-status"><i class="rank-lock-icon" aria-hidden="true"></i>미해금</span></div><div class="rank-locked-copy">해금까지 아바타 <strong>'+(10-count)+'개</strong> 필요</div><div class="raw-next">효율 계산 대상 제외</div>';
+        return;
+      }
+      const rows=STAT_ORDER.filter(key=>raw[key]>0).map(key=>'<div class="raw-stat"><span>'+OPTION_LABEL[key]+'</span><strong>'+formatStatValue(key,scaled[key])+'</strong></div>').join('');
+      const next=upcoming?('다음 해금 '+upcoming.count+'개 · '+Object.keys(upcoming.options).filter(key=>key!=='exp').map(key=>OPTION_SHORT[key]).join('')):'전체 해금 완료';
+      host.innerHTML='<div class="raw-breakdown-title"><span>해금 효과</span><span>'+unlocked+' / 11</span></div>'+rows+'<div class="raw-next">'+next+'</div>';
+    }
+
+    function renderRawTable(){
+      const table=document.getElementById('rawUnlockMatrix');
+      if(!table)return;
+      table.innerHTML='<thead><tr><th>등급</th>'+Array.from({length:11},(_,i)=>'<th>'+((i+1)*10)+'개</th>').join('')+'</tr></thead><tbody>'+RANKS.map((r,i)=>'<tr><th>'+r.name+'</th>'+TITLE_UNLOCK_DATA[i].map(u=>{const k=Object.keys(u.options).find(x=>x!=='exp');return '<td><span class="raw-col-'+k+'">'+OPTION_SHORT[k]+'<br>'+formatStatValue(k,u.options[k]*100)+'</span></td>'}).join('')+'</tr>').join('')+'</tbody>';
+    }
+
+    function updateUI() {
+      window.RWSTitleOptInvalidate?.();
+      const { totalUnits, totalBoostSum } = calculateTotalStats();
+
+      document.getElementById('stat-exp').innerText = formatStatValue('exp', totalUnits.exp);
+      document.getElementById('stat-finalDmg').innerText = formatStatValue('finalDmg', totalUnits.finalDmg);
+      document.getElementById('stat-skillDmg').innerText = formatStatValue('skillDmg', totalUnits.skillDmg);
+      document.getElementById('stat-ignore').innerText = formatStatValue('ignore', totalUnits.ignore);
+      document.getElementById('stat-meso').innerText = formatStatValue('meso', totalUnits.meso);
+      document.getElementById('boost-sum-badge').innerText = `+${totalBoostSum}%`;
+
+      RANKS.forEach((_, idx) => {
+        const lvlInput = document.getElementById(`card-lvl-${idx}`);
+        const lvlNumInput = document.getElementById(`card-lvl-num-${idx}`);
+        const boostInput = document.getElementById(`card-boost-${idx}`);
+        const boostNumInput = document.getElementById(`card-boost-num-${idx}`);
+        const multBadge = document.getElementById(`card-mult-${idx}`);
+
+        if (lvlInput) lvlInput.value = state.ranks[idx].level;
+        if (lvlNumInput) lvlNumInput.value = state.ranks[idx].level;
+        if (boostInput) boostInput.value = state.ranks[idx].booster;
+        if (boostNumInput) boostNumInput.value = state.ranks[idx].booster;
+        if (multBadge) multBadge.innerText = `${(1 + state.ranks[idx].booster / 100).toFixed(2)}x`;
+        renderRankBreakdown(idx);
+      });
+    }
+
+    function renderCards() {
+      const container = document.getElementById('tab-content-cards');
+      container.innerHTML = RANKS.map((rank, idx) => {
+        const r=state.ranks[idx];
+        return `
+          <article id="rank-card-${idx}" class="rank-card" data-unlocked="${r.level>=10}" style="--rank-tone:${rank.color}">
+            <div class="rank-card-head">
+              <h3><i class="rank-dot" aria-hidden="true"></i>[${rank.name}] 칭호</h3>
+              <span class="rank-mult" id="card-mult-${idx}" ${r.level<10?'hidden':''}>1.00x</span>
+            </div>
+            <div class="rank-control">
+              <div class="rank-control-head">
+                <label for="card-lvl-num-${idx}">아바타 보유량</label>
+                <div class="rank-number rank-number-avatar"><input type="number" id="card-lvl-num-${idx}" aria-label="[${rank.name}] 아바타 보유량" min="0" max="110" step="1" value="${r.level}" onchange="updateRankValue(${idx}, 'level', this.value)"><span>개</span></div>
+              </div>
+              <input type="range" id="card-lvl-${idx}" aria-label="[${rank.name}] 아바타 보유량 슬라이더" min="0" max="110" step="1" value="${r.level}" oninput="updateRankValue(${idx}, 'level', this.value)" class="rank-range rank-avatar-range">
+            </div>
+            <div id="rank-boost-control-${idx}" class="rank-control rank-boost-control" ${r.level<10?'hidden':''}>
+              <div class="rank-control-head">
+                <label for="card-boost-num-${idx}">효과 증폭</label>
+                <div class="rank-number rank-number-boost"><span>+</span><input type="number" id="card-boost-num-${idx}" aria-label="[${rank.name}] 효과 증폭률" min="0" max="150" step="1" value="${r.booster}" onchange="updateRankValue(${idx}, 'booster', this.value)"><span>%</span></div>
+              </div>
+              <input type="range" id="card-boost-${idx}" aria-label="[${rank.name}] 효과 증폭 슬라이더" min="0" max="150" step="1" value="${r.booster}" oninput="updateRankValue(${idx}, 'booster', this.value)" class="rank-range rank-boost-range">
+              <div class="rank-presets" role="group" aria-label="[${rank.name}] 빠른 증폭 설정">
+                ${[0,50,100,150].map(n=>`<button type="button" id="rank-preset-${idx}-${n}" aria-pressed="${r.booster===n}" data-selected="${r.booster===n}" onclick="updateRankValue(${idx}, 'booster', ${n})">+${n}%</button>`).join('')}
+              </div>
+            </div>
+            <div id="rank-breakdown-${idx}" class="raw-rank-breakdown"></div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openCustomConfigModal() {
+      const grid = document.getElementById('custom-input-grid');
+      grid.innerHTML = RANKS.map((rank, idx) => `
+        <div class="p-3 bg-slate-950/80 rounded-xl border border-slate-800 space-y-2">
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-bold text-slate-200" style="color: ${rank.color}">${rank.name}</span>
+            <span class="text-slate-400">등급 ${idx + 1}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-0.5">아바타 보유량 (0~110개)</label>
+              <input type="number" id="custom-lvl-${idx}" min="0" max="110" step="1" value="${state.ranks[idx].level}"
+                class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-slate-200 font-mono focus:border-indigo-500">
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-0.5">증폭 (0~150%)</label>
+              <input type="number" id="custom-boost-${idx}" min="0" max="150" step="1" value="${state.ranks[idx].booster}"
+                class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-amber-300 font-mono focus:border-amber-500">
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('custom-config-modal').classList.remove('hidden');
+    }
+
+    function closeCustomConfigModal() {
+      document.getElementById('custom-config-modal').classList.add('hidden');
+    }
+
+    function applyCustomModalInputs() {
+      RANKS.forEach((_, idx) => {
+        const lvlVal = clampInt(document.getElementById(`custom-lvl-${idx}`).value,110);
+        const boostVal = clampInt(document.getElementById(`custom-boost-${idx}`).value,150);
+        state.ranks[idx].level = lvlVal;
+        state.ranks[idx].booster = boostVal;
+      });
+      updateUI();
+      closeCustomConfigModal();
+    }
+  
+// Exact multiple-choice knapsack; one final amplification target per grade.
+// Budget is expressed in the verified RWS price unit (60,000 RP).
+function solveTitleAllocation(rows, budgetRP){
+  const UNIT=60000, MAX=150;
+  const tri=n=>n*(n+1)/2;
+  const input=rows.map(r=>({weight:Math.max(0,Math.trunc(Number(r.weight)||0)),booster:Math.max(0,Math.min(MAX,Math.trunc(Number(r.booster)||0)))}));
+  const targets=input.map(r=>r.booster);
+  const active=input.map((r,i)=>({...r,i,cap:r.weight>0?tri(MAX)-tri(r.booster):0})).filter(r=>r.cap>0);
+  const maxCost=active.reduce((s,r)=>s+r.cap,0);
+  const budget=Math.min(maxCost,Math.max(0,Math.floor(budgetRP/UNIT)));
+  if(!budget||!active.length)return {targets,usedRP:0,score:0};
+  if(budget===maxCost){
+    let score=0;for(const r of active){targets[r.i]=MAX;score+=r.weight*(MAX-r.booster);}
+    return {targets,usedRP:maxCost*UNIT,score};
+  }
+  let dp=new Int32Array(budget+1);dp.fill(-1);dp[0]=0;
+  let previousMax=0;
+  const traces=[];
+  for(const r of active){
+    const next=new Int32Array(budget+1);next.fill(-1);
+    const choice=new Uint8Array(budget+1);
+    const reach=Math.min(budget,previousMax+r.cap);
+    const base=tri(r.booster);
+    for(let d=0;d<=MAX-r.booster;d++){
+      const cost=tri(r.booster+d)-base;
+      if(cost>budget)break;
+      const gain=r.weight*d;
+      const limit=Math.min(previousMax,budget-cost);
+      for(let prev=0;prev<=limit;prev++){
+        const saved=dp[prev];if(saved<0)continue;
+        const dst=prev+cost, score=saved+gain;
+        if(score>next[dst]){next[dst]=score;choice[dst]=d;}
+      }
+    }
+    traces.push(choice);dp=next;previousMax=reach;
+  }
+  // Scan ascending costs; ties select the lowest RP expenditure.
+  let bestScore=-1,bestCost=0;
+  for(let c=0;c<=budget;c++)if(dp[c]>bestScore){bestScore=dp[c];bestCost=c;}
+  let at=bestCost;
+  for(let j=active.length-1;j>=0;j--){
+    const r=active[j],d=traces[j][at];targets[r.i]=r.booster+d;
+    at-=tri(r.booster+d)-tri(r.booster);
+  }
+  if(at!==0)throw Error('투자 조합 역추적 오류');
+  return {targets,usedRP:bestCost*UNIT,score:bestScore};
+}
+
+(function(){
+  const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('ko-KR');
+  const pct=(k,u)=>formatStatValue(k,u), pp=(k,u)=>pct(k,u)+'p';
+  const budgetEl=$('optBudget'),button=$('optCalculate'),msg=$('optMessage'),resultEl=$('optResult'),apply=$('optApply');
+  const only=$('optOnlyInvest'),statInputs=[...document.querySelectorAll('input[name="optStat"]')];
+  const selected=()=>statInputs.find(r=>r.checked)?.value||'exp';
+  const snapshot=()=>state.ranks.map(r=>({level:r.level,booster:r.booster}));
+  const signature=rows=>JSON.stringify(rows);
+  const cost=(from,to)=>60000*(to*(to+1)-from*(from+1))/2;
+  let last=null,worker=null,running=false,runId=0;
+  function status(text,kind=''){msg.textContent=text;msg.dataset.kind=kind;}
+  function invalidate(){
+    if(last||running){runId++;worker?.terminate();worker=null;running=false;last=null;resultEl.hidden=true;button.disabled=false;status('설정이 변경되었습니다. 효율 계산을 다시 실행해 주세요.');}
+  }
+  window.RWSTitleOptInvalidate=invalidate;
+  budgetEl.addEventListener('input',()=>{
+    const digits=budgetEl.value.replace(/[^0-9]/g,'');
+    const n=Math.min(Number.MAX_SAFE_INTEGER,Number(digits)||0);
+    budgetEl.value=digits?fmt(n):'';invalidate();
+  });
+  statInputs.forEach(r=>r.addEventListener('change',invalidate));
+  const getBase=rows=>rows.map((r,i)=>calculateRankStats(i,r.level,0).raw);
+  function renderRows(){
+    if(!last)return;
+    const {rows,targets,base,key}=last;
+    const out=[];
+    rows.forEach((r,i)=>{
+      const target=targets[i],d=target-r.booster;
+      if(only.checked&&!d)return;
+      out.push('<tr class="'+(d?'':'opt-inactive')+'"><td><span class="opt-dot" style="background:'+RANKS[i].color+'"></span>'+RANKS[i].name+'</td><td>'+fmt(r.level)+'개</td><td>'+r.booster+'% → <span class="'+(d?'opt-target':'')+'">'+target+'%</span>'+(d?'<span class="opt-delta">+'+d+'%p</span>':'')+'</td><td class="'+(d?'opt-target':'')+'">'+pp(key,base[i][key]*d)+'</td><td>'+fmt(cost(r.booster,target))+'</td></tr>');
+    });
+    $('optRows').innerHTML=out.length?out.join(''):'<tr><td colspan="5" style="text-align:center;padding:17px;color:#aabbd3">추가 추천 등급이 없습니다.</td></tr>';
+  }
+  function render(data,rows,budget,key,base){
+    last={...data,rows,budget,key,base,sig:signature(rows)};
+    const {targets,usedRP,score}=data;
+    const count=targets.filter((v,i)=>v>rows[i].booster).length;
+    $('optUsed').textContent=fmt(usedRP);$('optRemain').textContent=fmt(budget-usedRP);$('optCount').textContent=count+'개';
+    const current=emptyStats(),gain=emptyStats();
+    rows.forEach((r,i)=>{for(const k of STAT_ORDER){current[k]+=base[i][k]*(100+r.booster);gain[k]+=base[i][k]*(targets[i]-r.booster);}});
+    if(gain[key]!==score)throw Error('추천 효과 검산 오류');
+    $('optFocusName').textContent=OPTION_LABEL[key]+' 증가량';
+    $('optFocusGain').textContent=pp(key,gain[key]);$('optFocusBefore').textContent=pct(key,current[key]);$('optFocusAfter').textContent=pct(key,current[key]+gain[key]);
+    $('optEffects').innerHTML=STAT_ORDER.map(k=>'<div class="'+(k===key?'focused':'')+'"><span>'+OPTION_LABEL[k]+(k===key?' · 중점':'')+'</span><strong>'+pp(k,gain[k])+'</strong><small>'+pct(k,current[k])+' → '+pct(k,current[k]+gain[k])+'</small></div>').join('');
+    renderRows();
+    apply.disabled=!count;resultEl.hidden=false;
+    status(count?'선택한 능력치의 증가량이 최대가 되는 예산 내 조합입니다.':base.every(b=>!b[key])?'선택한 능력치가 아직 해금되지 않았습니다.':rows.every((r,i)=>!base[i][key]||r.booster===150)?'선택 능력치를 보유한 등급이 모두 최대 증폭률입니다.':'현재 예산으로 선택 능력치를 높일 수 없습니다.',count?'ok':'warn');
+  }
+  function calculate(){
+    if(!budgetEl.value.trim()){status('추가 사용 가능 RP를 입력해 주세요.','warn');budgetEl.focus();return;}
+    invalidate();
+    const rows=snapshot(),budget=Number(budgetEl.value.replace(/,/g,'')),key=selected(),base=getBase(rows);
+    if(!Number.isSafeInteger(budget)||budget<0){status('RP 예산을 정수로 입력해 주세요.','warn');return}
+    const input=rows.map((r,i)=>({booster:r.booster,weight:base[i][key]}));
+    const id=++runId;running=true;button.disabled=true;status('최적 조합 계산 중…');
+    const done=data=>{
+      if(id!==runId)return;worker?.terminate();worker=null;running=false;button.disabled=false;
+      if(signature(snapshot())!==signature(rows)||Number(budgetEl.value.replace(/,/g,''))!==budget||selected()!==key){status('입력값이 변경되었습니다. 다시 계산해 주세요.','warn');return;}
+      try{render(data,rows,budget,key,base);}catch(e){console.error(e);last=null;resultEl.hidden=true;status('계산 도중 문제가 발생했습니다. 다시 시도해 주세요.','warn');}
+    };
+    const fail=()=>{if(id!==runId)return;worker?.terminate();worker=null;running=false;button.disabled=false;status('계산 도중 문제가 발생했습니다. 다시 시도해 주세요.','warn');};
+    const fallback=()=>{setTimeout(()=>{if(id!==runId)return;try{done(solveTitleAllocation(input,budget));}catch(e){console.error(e);fail();}},20);};
+    try{
+      const code=solveTitleAllocation.toString()+'\nself.onmessage=e=>{try{self.postMessage({data:solveTitleAllocation(e.data.rows,e.data.budget)})}catch(error){self.postMessage({error:String(error)})}};';
+      const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+      try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}
+      worker.onmessage=e=>{if(e.data.error){console.error(e.data.error);fail();}else done(e.data.data);};
+      worker.onerror=e=>{e.preventDefault();if(id!==runId)return;worker?.terminate();worker=null;fallback();};
+      worker.postMessage({rows:input,budget});
+    }catch(e){worker?.terminate();worker=null;fallback();}
+  }
+  button.addEventListener('click',calculate);
+  budgetEl.addEventListener('keydown',e=>{if(e.key==='Enter'&&!button.disabled)calculate();});
+  only.addEventListener('change',renderRows);
+  apply.addEventListener('click',()=>{
+    if(!last||signature(snapshot())!==last.sig||selected()!==last.key)return;
+    const targets=last.targets.slice(),remaining=last.budget-last.usedRP;
+    state.ranks.forEach((r,i)=>r.booster=targets[i]);budgetEl.value=fmt(remaining);
+    const first=targets[0],allSame=targets.every(v=>v===first);
+    $('global-booster-val').innerText=allSame?'+'+first+'%':'개별 설정';
+    if(allSame)$('global-booster-slider').value=first;
+    updateUI();
+    status('추천 증폭률과 남은 RP를 계산기에 적용했습니다. (시뮬레이션)','ok');
+  });
+  const help=$('titleHelp');
+  $('titleHelpOpen').addEventListener('click',()=>help.showModal());
+  $('titleHelpClose').addEventListener('click',()=>help.close());
+  $('titleHelpDone').addEventListener('click',()=>help.close());
+})();
+
+</script><script>
+(function(){
+  const main=document.querySelector('main'),head=document.querySelector('header');
+  let parentWindow=null,frame=null,previous=0;
+  try{if(parent!==window&&parent.location.origin===location.origin){parentWindow=parent;frame=window.frameElement;}}catch(_){}
+  if(!parentWindow||!frame)return;
+  document.documentElement.classList.add('rws-embedded');
+  function viewport(){
+    const rect=frame.getBoundingClientRect(),top=Math.max(0,-rect.top),bottom=Math.min(rect.height,parentWindow.innerHeight-rect.top);
+    const visible=Math.max(0,bottom-top);
+    if(visible<80)return;
+    const pad=Math.min(18,visible/10);
+    document.documentElement.style.setProperty('--rws-visible-top',Math.ceil(top+pad)+'px');
+    document.documentElement.style.setProperty('--rws-visible-max',Math.floor(visible-pad*2)+'px');
+  }
+  function height(){
+    if(!main||!main.getBoundingClientRect().width)return;
+    const h=Math.ceil(main.getBoundingClientRect().bottom+window.scrollY+48);
+    if(h>100&&h!==previous){previous=h;parentWindow.postMessage({type:'rwsTitleHeight',height:h},location.origin);}
+    viewport();
+  }
+  window.addEventListener('message',e=>{
+    if(e.origin===location.origin&&e.source===parentWindow&&e.data?.type==='rwsTitleMeasure'){
+      previous=0;requestAnimationFrame(height);
+    }
+  });
+  window.addEventListener('load',height);window.addEventListener('resize',height);
+  parentWindow.addEventListener('scroll',viewport,{passive:true});
+  parentWindow.addEventListener('resize',viewport,{passive:true});
+  if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(height);if(main)observer.observe(main);if(head)observer.observe(head);}
+  document.addEventListener('click',viewport,true);
+  document.addEventListener('DOMContentLoaded',height);
+  requestAnimationFrame(height);
+})();
+
+</script></body></html>
