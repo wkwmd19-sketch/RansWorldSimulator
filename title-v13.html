@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>칭호 효과 계산기</title><style>
+<!doctype html><html lang="ko" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>칭호 효과 계산기 · 패널티 무시 투자 비교</title><style>
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
@@ -174,6 +174,29 @@ button.rws-quick-reset>p{color:#ffd0d2}
 button.rws-quick-preset:focus-visible{outline:2px solid #a8c2e4;outline-offset:2px}
 button.rws-quick-reset:focus-visible{outline-color:#ffadb5}
 </style>
+<style>
+#penaltyShopInput .psi-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#penaltyShopInput label{font-size:14px;color:#d9e4f4;font-weight:700}
+#penaltyShopInput .psi-value{display:flex;align-items:center;gap:6px;color:#f2a6b3}
+#penaltyShopInput input{width:104px;background:#0d1727;border:1px solid #35465f;color:#f3a4b2;border-radius:8px;padding:8px 10px;font-size:15px;font-variant-numeric:tabular-nums}
+#penaltyShopInput input:focus-visible{outline:2px solid #96b9ee;outline-offset:2px}
+#pcShopNote{color:#95a8c1;font-size:11px;margin:8px 0 0;line-height:1.5}
+#optPenaltyPlan{border:1px solid #3b7665;background:#142825;border-radius:10px;padding:14px;margin:12px 0}
+#optPenaltyPlan[hidden]{display:none!important}
+#optPenaltyPlan .plan-title{color:#9ce6bd;font-weight:750;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#optPenaltyPlan .plan-title b{font-size:12px;color:#b5d8c3}
+#optPenaltyPlan .plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#optPenaltyPlan .plan-grid>div{background:#0f1c22;border:1px solid #29473f;padding:10px;border-radius:8px}
+#optPenaltyPlan .plan-grid span,#optPenaltyPlan .plan-grid small{display:block;color:#aac9b9;font-size:11px}
+#optPenaltyPlan .plan-grid strong{display:block;color:#e7f2ef;font-size:15px;margin:5px 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#optPenaltyPlan details{margin-top:10px;color:#b8d6cb;font-size:12px}
+#optPenaltyPlan summary{cursor:pointer}
+#optPenaltyPlan .plan-compare{display:grid;gap:5px;margin-top:7px}
+#optPenaltyPlan .plan-compare>div{display:flex;justify-content:space-between;gap:6px;border-top:1px solid #304d46;padding:7px 0;font-size:12px}
+#optPenaltyPlan .plan-compare small{display:block;color:#9fb6b0;font-size:10px}
+#optPenaltyPlan .plan-estimate{color:#f8cc91;font-size:11px;margin:8px 0 0}
+@media(max-width:480px){#optPenaltyPlan .plan-grid{grid-template-columns:1fr}}
+</style>
 </head><body class="bg-slate-950 text-slate-100 font-sans min-h-screen pb-12 antialiased">
 
   <!-- Header Banner -->
@@ -291,6 +314,11 @@ button.rws-quick-reset:focus-visible{outline-color:#ffadb5}
           </div>
         </div>
 
+<section id="penaltyShopInput" class="glass-card rounded-2xl p-5 border border-slate-800">
+  <div class="psi-row"><label for="pcShop">RP 상점 현재 패널티 무시</label><div class="psi-value"><input id="pcShop" type="number" min="0" max="70" step="0.1" inputmode="decimal" placeholder="0.0" aria-describedby="pcShopNote"> <span>%</span></div></div>
+  <p id="pcShopNote">RP 상점에서 구매한 수치만 입력하세요. 패널티 무시 효율 계산 시에만 사용됩니다.</p>
+</section>
+
       </div>
     </div>
 
@@ -317,7 +345,16 @@ button.rws-quick-reset:focus-visible{outline-color:#ffadb5}
       <div><span>남은 RP</span><strong id="optRemain">-</strong></div>
       <div><span>추천 등급</span><strong id="optCount">-</strong></div>
     </div>
-    <div class="opt-result-title">총 보유 효과 변화</div>
+    <div id="optPenaltyPlan" hidden>
+      <div class="plan-title"><span id="optPlanLabel">최적 투자 조합</span><b id="optPlanGain"></b></div>
+      <div class="plan-grid">
+        <div><span>RP 상점 · 패널티 무시</span><strong id="optShopTarget"></strong><small id="optShopCost"></small></div>
+        <div><span>칭호 효과 증폭</span><strong id="optTitleGain"></strong><small id="optTitleCost"></small></div>
+      </div>
+      <details><summary>세 가지 투자 방식 비교</summary><div id="optPlanCompare" class="plan-compare"></div></details>
+      <p id="optPlanEstimate" class="plan-estimate" hidden>※ RP 상점 비용 추정 구간을 포함하는 비교 결과입니다.</p>
+    </div>
+    <div class="opt-result-title" id="optEffectsTitle">총 보유 효과 변화</div>
     <div class="opt-effects" id="optEffects"></div>
     <div class="opt-result-title opt-table-head"><span>등급별 추천 증폭률</span><label class="opt-check"><input id="optOnlyInvest" type="checkbox" checked> 추천 등급만 보기</label></div>
     <div class="opt-scroll"><table class="opt-table">
@@ -380,6 +417,7 @@ button.rws-quick-reset:focus-visible{outline-color:#ffadb5}
     <h3>3. 칭호 효과 증폭 효율 계산기</h3><p>중점 능력치 한 가지를 선택하고 추가 사용 가능한 RP를 입력하세요. 현재 칭호 상태를 유지하면서 선택한 능력치의 증가량을 최대화하는 증폭률 조합을 계산합니다. 모든 등급의 다음 증폭 1% 비용은 60,000 × (현재 증폭률 + 1) RP입니다. 동일한 증가량이면 비용이 적은 조합을 추천하며, 해당 능력치가 해금되지 않았거나 최대 증폭률인 등급은 제외합니다.</p>
     <h3>4. 결과 확인 및 적용</h3><p>추천 조합과 필요 RP, 남은 RP, 모든 능력치의 예상 변화량을 확인하세요. '추천 증폭률 적용'을 누르면 계산기에서만 증폭률과 남은 예산이 갱신됩니다. 실제 게임에는 영향을 주지 않습니다. 입력 상태를 변경하면 기존 추천 결과는 초기화됩니다.</p>
     <h3>5. 수치 표시 및 데이터</h3><p>소수점 넷째 자리에서 반올림하여 셋째 자리까지 표시합니다. 중간 계산은 반올림하지 않습니다. 해금 구조는 Sung님이 제공한 표를 사용하며, 기초 수치는 실측 총 보유 효과를 기준으로 역산했습니다. 증폭 계산은 기초 효과 × (1 + 증폭률/100)를 기준으로 합니다. 추가 실측 검증이 필요합니다.</p>
+    <h3>6. 패널티 무시 투자 최적화</h3><p>RP 상점에서 직접 구매한 현재 패널티 무시 수치(0~70%)를 상단에 입력하고, 효율 계산기에서 패널티 무시와 보유 RP를 선택하세요. 상점 단독, 칭호 단독, 최적 혼합 방식의 증가량을 자동 비교하여 가장 높은 결과를 보여줍니다. 상점과 칭호의 합산 %p 기준이며 실제 게임 적용 방식과 총합 상한은 별도 확인이 필요합니다. 다른 능력치 선택 시 기존 칭호 증폭 계산만 적용합니다. 추천 조합 적용은 사이트 내 시뮬레이션에만 반영되며 일부 상점 비용은 추정값입니다.</p>
   </div>
   <div class="help-footer"><button type="button" id="titleHelpDone">확인</button></div>
 </dialog>
@@ -697,7 +735,7 @@ function solveTitleAllocation(rows, budgetRP){
 (function(){
   const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('ko-KR');
   const pct=(k,u)=>formatStatValue(k,u), pp=(k,u)=>pct(k,u)+'p';
-  const budgetEl=$('optBudget'),button=$('optCalculate'),msg=$('optMessage'),resultEl=$('optResult'),apply=$('optApply');
+  const budgetEl=$('optBudget'),button=$('optCalculate'),msg=$('optMessage'),resultEl=$('optResult'),apply=$('optApply'),shopInput=$('pcShop');
   const only=$('optOnlyInvest'),statInputs=[...document.querySelectorAll('input[name="optStat"]')];
   const selected=()=>statInputs.find(r=>r.checked)?.value||'exp';
   const snapshot=()=>state.ranks.map(r=>({level:r.level,booster:r.booster}));
@@ -715,6 +753,7 @@ function solveTitleAllocation(rows, budgetRP){
     budgetEl.value=digits?fmt(n):'';invalidate();
   });
   statInputs.forEach(r=>r.addEventListener('change',invalidate));
+  shopInput.addEventListener('input',()=>{if(selected()==='ignore')invalidate()});
   const getBase=rows=>rows.map((r,i)=>calculateRankStats(i,r.level,0).raw);
   function renderRows(){
     if(!last)return;
@@ -727,6 +766,24 @@ function solveTitleAllocation(rows, budgetRP){
     });
     $('optRows').innerHTML=out.length?out.join(''):'<tr><td colspan="5" style="text-align:center;padding:17px;color:#aabbd3">추가 추천 등급이 없습니다.</td></tr>';
   }
+  const isEstimated=(start,steps)=>Array.from({length:steps},(_,i)=>start+i).some(t=>!(t<=420||(t>=600&&t<650)||t===676));
+  function renderPlan(data){
+    const plan=$('optPenaltyPlan');plan.hidden=!data.plan;
+    $('optEffectsTitle').textContent=data.plan?'칭호 보유 효과 변화 (상점 제외)':'총 보유 효과 변화';
+    apply.textContent=data.plan?'추천 조합 적용':'추천 증폭률 적용';
+    if(!data.plan)return;
+    const {start,comparison}=data.plan,{mix}=comparison;
+    const label=mix.totalGain===0?'추가 상승 없음':mix.shopSteps===0?'칭호 효과 증폭 추천':mix.titleGain===0?'RP 상점 투자 추천':'RP 상점 + 칭호 증폭 혼합 추천';
+    $('optPlanLabel').textContent=label;$('optPlanGain').textContent=pp('ignore',mix.totalGain);
+    $('optShopTarget').textContent=(start/10).toFixed(1)+'% → '+((start+mix.shopSteps)/10).toFixed(1)+'%';
+    $('optShopCost').textContent='사용 RP: '+fmt(mix.shopCost)+' · '+pp('ignore',mix.shopSteps*410);
+    $('optTitleGain').textContent=pp('ignore',mix.titleGain);
+    $('optTitleCost').textContent='사용 RP: '+fmt(mix.titleCost);
+    const items=[['RP 상점 단독',comparison.shop],['칭호 증폭 단독',comparison.title],['최적 혼합',comparison.mix]];
+    $('optPlanCompare').innerHTML=items.map(([name,v])=>'<div><span>'+name+'<small>사용 RP: '+fmt(v.used)+' · 잔여 RP: '+fmt(data.plan.budget-v.used)+'</small></span><strong>'+pp('ignore',v.totalGain)+'</strong></div>').join('');
+    $('optPlanEstimate').hidden=!items.some(([,v])=>isEstimated(start,v.shopSteps));
+    plan.querySelector('details').open=false;
+  }
   function render(data,rows,budget,key,base){
     last={...data,rows,budget,key,base,sig:signature(rows)};
     const {targets,usedRP,score}=data;
@@ -735,11 +792,14 @@ function solveTitleAllocation(rows, budgetRP){
     const current=emptyStats(),gain=emptyStats();
     rows.forEach((r,i)=>{for(const k of STAT_ORDER){current[k]+=base[i][k]*(100+r.booster);gain[k]+=base[i][k]*(targets[i]-r.booster);}});
     if(gain[key]!==score)throw Error('추천 효과 검산 오류');
-    $('optFocusName').textContent=OPTION_LABEL[key]+' 증가량';
-    $('optFocusGain').textContent=pp(key,gain[key]);$('optFocusBefore').textContent=pct(key,current[key]);$('optFocusAfter').textContent=pct(key,current[key]+gain[key]);
+    const shopGain=data.plan?data.plan.comparison.mix.shopSteps*410:0, shopCurrent=data.plan?data.plan.start*410:0;
+    $('optFocusName').textContent=data.plan?'패널티 무시 합산 증가량':OPTION_LABEL[key]+' 증가량';
+    $('optFocusGain').textContent=pp(key,gain[key]+shopGain);$('optFocusBefore').textContent=pct(key,current[key]+shopCurrent);$('optFocusAfter').textContent=pct(key,current[key]+shopCurrent+gain[key]+shopGain);
+    renderPlan(data);
     $('optEffects').innerHTML=STAT_ORDER.map(k=>'<div class="'+(k===key?'focused':'')+'"><span>'+OPTION_LABEL[k]+(k===key?' · 중점':'')+'</span><strong>'+pp(k,gain[k])+'</strong><small>'+pct(k,current[k])+' → '+pct(k,current[k]+gain[k])+'</small></div>').join('');
     renderRows();
-    apply.disabled=!count;resultEl.hidden=false;
+    apply.disabled=!count&&!shopGain;resultEl.hidden=false;
+    if(data.plan){status(gain[key]+shopGain>0?'상점과 칭호를 동일 예산으로 비교한 최적 조합입니다. (합산 %p 기준)':'현재 예산 또는 최대 강화 상태에서 추가 상승이 없습니다.',gain[key]+shopGain>0?'ok':'warn');return;}
     status(count?'선택한 능력치의 증가량이 최대가 되는 예산 내 조합입니다.':base.every(b=>!b[key])?'선택한 능력치가 아직 해금되지 않았습니다.':rows.every((r,i)=>!base[i][key]||r.booster===150)?'선택 능력치를 보유한 등급이 모두 최대 증폭률입니다.':'현재 예산으로 선택 능력치를 높일 수 없습니다.',count?'ok':'warn');
   }
   function calculate(){
@@ -747,22 +807,31 @@ function solveTitleAllocation(rows, budgetRP){
     invalidate();
     const rows=snapshot(),budget=Number(budgetEl.value.replace(/,/g,'')),key=selected(),base=getBase(rows);
     if(!Number.isSafeInteger(budget)||budget<0){status('RP 예산을 정수로 입력해 주세요.','warn');return}
+    let shopStart=null;
+    if(key==='ignore'){
+      const n=Number(shopInput.value);
+      if(shopInput.value.trim()===''||!Number.isFinite(n)||n<0||n>70||Math.abs(n*10-Math.round(n*10))>1e-8){status('RP 상점 패널티 무시를 0~70% 사이 0.1% 단위로 입력해 주세요.','warn');shopInput.focus();return;}
+      shopStart=Math.round(n*10);
+    }
     const input=rows.map((r,i)=>({booster:r.booster,weight:base[i][key]}));
+    const combined=key==='ignore';
+    const shopPrices=combined?getRwsPenaltyPrices():null;
     const id=++runId;running=true;button.disabled=true;status('최적 조합 계산 중…');
     const done=data=>{
       if(id!==runId)return;worker?.terminate();worker=null;running=false;button.disabled=false;
       if(signature(snapshot())!==signature(rows)||Number(budgetEl.value.replace(/,/g,''))!==budget||selected()!==key){status('입력값이 변경되었습니다. 다시 계산해 주세요.','warn');return;}
-      try{render(data,rows,budget,key,base);}catch(e){console.error(e);last=null;resultEl.hidden=true;status('계산 도중 문제가 발생했습니다. 다시 시도해 주세요.','warn');}
+      if(combined&&Math.round(Number(shopInput.value)*10)!==shopStart){status('상점 수치가 변경되었습니다. 다시 계산해 주세요.','warn');return;}
+      try{if(combined){const m=data.mix;data={targets:m.targets,usedRP:m.used,score:m.titleGain,plan:{start:shopStart,comparison:data,budget}}}render(data,rows,budget,key,base);}catch(e){console.error(e);last=null;resultEl.hidden=true;status('계산 도중 문제가 발생했습니다. 다시 시도해 주세요.','warn');}
     };
     const fail=()=>{if(id!==runId)return;worker?.terminate();worker=null;running=false;button.disabled=false;status('계산 도중 문제가 발생했습니다. 다시 시도해 주세요.','warn');};
-    const fallback=()=>{setTimeout(()=>{if(id!==runId)return;try{done(solveTitleAllocation(input,budget));}catch(e){console.error(e);fail();}},20);};
+    const fallback=()=>{setTimeout(()=>{if(id!==runId)return;try{done(combined?solvePenaltyComparison(input,shopPrices,shopStart,budget):solveTitleAllocation(input,budget));}catch(e){console.error(e);fail();}},20);};
     try{
-      const code=solveTitleAllocation.toString()+'\nself.onmessage=e=>{try{self.postMessage({data:solveTitleAllocation(e.data.rows,e.data.budget)})}catch(error){self.postMessage({error:String(error)})}};';
+      const code=combined?solvePenaltyComparison.toString()+'\nself.onmessage=e=>{try{self.postMessage({data:solvePenaltyComparison(e.data.rows,e.data.prices,e.data.start,e.data.budget)})}catch(error){self.postMessage({error:String(error)})}};':solveTitleAllocation.toString()+'\nself.onmessage=e=>{try{self.postMessage({data:solveTitleAllocation(e.data.rows,e.data.budget)})}catch(error){self.postMessage({error:String(error)})}};';
       const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
       try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}
       worker.onmessage=e=>{if(e.data.error){console.error(e.data.error);fail();}else done(e.data.data);};
       worker.onerror=e=>{e.preventDefault();if(id!==runId)return;worker?.terminate();worker=null;fallback();};
-      worker.postMessage({rows:input,budget});
+      worker.postMessage(combined?{rows:input,budget,prices:shopPrices,start:shopStart}:{rows:input,budget});
     }catch(e){worker?.terminate();worker=null;fallback();}
   }
   button.addEventListener('click',calculate);
@@ -770,13 +839,14 @@ function solveTitleAllocation(rows, budgetRP){
   only.addEventListener('change',renderRows);
   apply.addEventListener('click',()=>{
     if(!last||signature(snapshot())!==last.sig||selected()!==last.key)return;
-    const targets=last.targets.slice(),remaining=last.budget-last.usedRP;
+    const targets=last.targets.slice(),remaining=last.budget-last.usedRP,plan=last.plan;
+    if(plan)shopInput.value=((plan.start+plan.comparison.mix.shopSteps)/10).toFixed(1);
     state.ranks.forEach((r,i)=>r.booster=targets[i]);budgetEl.value=fmt(remaining);
     const first=targets[0],allSame=targets.every(v=>v===first);
     $('global-booster-val').innerText=allSame?'+'+first+'%':'개별 설정';
     if(allSame)$('global-booster-slider').value=first;
     updateUI();
-    status('추천 증폭률과 남은 RP를 계산기에 적용했습니다. (시뮬레이션)','ok');
+    status(plan?'추천 상점 수치·칭호 증폭률·남은 RP를 적용했습니다. (시뮬레이션)':'추천 증폭률과 남은 RP를 계산기에 적용했습니다. (시뮬레이션)','ok');
   });
   const help=$('titleHelp');
   $('titleHelpOpen').addEventListener('click',()=>help.showModal());
@@ -820,6 +890,64 @@ function solveTitleAllocation(rows, budgetRP){
 })();
 
 </script>
-<script src="./rws-i18n-dict-v13.js?rev=3"></script>
+<script>
+const RP_PENALTY_PRICES=[1000,2000,3000,4000,5000,6000,7000,8000,9000,10000,11000,12000,13000,14000,15000,16000,17000,18000,19000,20000,21000,22000,23000,24000,25000,26000,27000,28000,29000,30000,31000,32000,33000,34000,35000,36000,37000,38000,39000,40000,41000,42000,43000,44000,45000,46000,47000,48000,49000,50000,51000,52000,53000,54000,55000,56000,57000,58000,59000,60000,61000,62000,63000,64000,65000,66000,67000,68000,69000,70000,71000,72000,73000,74000,75000,76000,77000,78000,79000,80000,81000,82000,83000,84000,85000,86000,87000,88000,89000,90000,91000,92000,93000,94000,95000,96000,97000,98000,99000,100000,102000,104000,106000,108000,110000,112000,114000,116000,118000,120000,122000,124000,126000,128000,130000,132000,134000,136000,138000,140000,142000,144000,146000,148000,150000,152000,154000,156000,158000,160000,162000,164000,166000,168000,170000,172000,174000,176000,178000,180000,182000,184000,186000,188000,190000,192000,194000,196000,198000,200000,202000,204000,206000,208000,210000,212000,214000,216000,218000,220000,222000,224000,226000,228000,230000,232000,234000,236000,238000,240000,242000,244000,246000,248000,250000,252000,254000,256000,258000,260000,262000,264000,266000,268000,270000,272000,274000,276000,278000,280000,282000,284000,286000,288000,290000,292000,294000,296000,298000,300000,303000,306000,309000,312000,315000,318000,321000,324000,327000,330000,333000,336000,339000,342000,345000,348000,351000,354000,357000,360000,363000,366000,369000,372000,375000,378000,381000,384000,387000,390000,393000,396000,399000,402000,405000,408000,411000,414000,417000,420000,423000,426000,429000,432000,435000,438000,441000,444000,447000,450000,453000,456000,459000,462000,465000,468000,471000,474000,477000,480000,483000,486000,489000,492000,495000,498000,501000,504000,507000,510000,513000,516000,519000,522000,525000,528000,531000,534000,537000,540000,543000,546000,549000,552000,555000,558000,561000,564000,567000,570000,573000,576000,579000,582000,585000,588000,591000,594000,597000,600000,630000,660000,690000,720000,750000,780000,810000,840000,870000,900000,930000,960000,990000,1020000,1050000,1080000,1110000,1140000,1170000,1200000,1230000,1260000,1290000,1320000,1350000,1380000,1410000,1440000,1470000,1500000,1530000,1560000,1590000,1620000,1650000,1680000,1710000,1740000,1770000,1800000,1830000,1860000,1890000,1920000,1950000,1980000,2010000,2040000,2070000,2100000,2140000,2180000,2220000,2260000,2300000,2340000,2380000,2420000,2460000,2500000,2540000,2580000,2620000,2660000,2700000,2740000,2780000,2820000,2860000,2900000,2940000,2980000,3020000,3060000,3100000,3140000,3180000,3220000,3260000,3300000,3340000,3380000,3420000,3460000,3500000,3540000,3580000,3620000,3660000,3700000,3740000,3780000,3820000,3860000,3900000,3940000,3980000,4020000,4060000,4100000,4150000,4200000,4250000,4300000,4350000,4400000,4450000,4500000,4550000,4600000,4650000,4700000,4750000,4800000,4850000,4900000,4950000,5000000,5050000,5100000,5150000,5200000,5250000,5300000,5350000,5400000,5450000,5500000,5550000,5600000,5650000,5700000,5750000,5800000,5850000,5900000,5950000,6000000,6050000,6100000,6150000,6200000,6250000,6300000,6350000,6400000,6450000,6500000,6550000,6600000,6650000,6700000,6750000,6800000,6850000,6900000,6950000,7000000,7050000,7100000,7150000,7200000,7250000,7300000,7350000,7400000,7450000,7500000,7550000,7600000,7650000,7700000,7750000,7800000,7850000,7900000,7950000,8000000,8050000,8100000,8150000,8200000,8250000,8300000,8350000,8400000,8450000,8500000,8550000,8600000,8650000,8700000,8750000,8800000,8850000,8900000,8950000,9000000,9050000,9100000,9150000,9200000,9250000,9300000,9350000,9400000,9450000,9500000,9550000,9600000,9650000,9700000,9750000,9800000,9850000,9900000,9950000,10000000,10050000,10100000,10150000,10200000,10250000,10300000,10350000,10400000,10450000,10500000,10550000,10600000,10650000,10700000,10750000,10800000,10850000,10900000,10950000,11000000,11050000,11100000,11150000,11200000,11250000,11300000,11350000,11400000,11450000,11500000,11550000,11600000,11650000,11700000,11750000,11800000,11850000,11900000,11950000,12000000,12050000,12100000,12150000,12200000,12250000,12300000,12350000,12400000,12450000,12500000,12550000,12600000,12650000,12700000,12750000,12800000,12850000,12900000,12950000,13000000,13050000,13100000,13150000,13200000,13250000,13300000,13350000,13400000,13450000,13500000,13550000,13600000,13650000,13700000,13750000,13800000,13850000,13900000,13950000,14000000,14050000,14100000,14200000,14300000,14400000,14500000,14600000,14700000,14800000,14900000,15000000,15100000,15200000,15300000,15400000,15500000,15600000,15700000,15800000,15900000,16000000,16100000,16200000,16300000,16400000,16500000,16600000,16700000,16800000,16900000,17000000,17100000,17200000,17300000,17400000,17500000,17600000,17700000,17800000,17900000,18000000,18100000,18200000,18300000,18400000,18500000,18600000,18700000,18800000,18900000,19000000,19100000,19900000,20700000,21500000,22300000,23100000,23900000,24700000,25500000,26300000,27100000,28700000,30300000,31900000,33500000,35100000,36700000,38300000,39900000,41500000,43100000,46300000,49500000,52700000,55900000,59100000,62300000,65500000,68700000,71900000,75100000,81500000,87900000,94300000,100700000,107100000,113500000,119900000,126300000,132700000,139100000,151900000,164700000,177500000,190300000,203100000,215900000,228700000,241500000,254300000,267100000];
+function getRwsPenaltyPrices(){
+  try{const prices=window.parent.RWS_PENALTY_PRICE_TABLE;if(Array.isArray(prices)&&prices.length>=700&&prices.slice(0,700).every(v=>Number.isSafeInteger(v)&&v>0))return prices.slice(0,700)}catch(_){}
+  return RP_PENALTY_PRICES.slice();
+}
+// All comparison scores use exact 1/4100 percentage-point units.
+// One shop step = 0.1 percentage point = 410 score units.
+function solvePenaltyComparison(rows, prices, start, budget) {
+  const U=60000, MAX=150, SHOP_GAIN=410;
+  const tri=n=>n*(n+1)/2;
+  const initial=rows.map(r=>r.booster);
+  const active=rows.map((r,i)=>({...r,i,cap:r.weight>0?tri(MAX)-tri(r.booster):0})).filter(r=>r.cap>0);
+  const totalCap=active.reduce((s,r)=>s+r.cap,0);
+  const limit=Math.min(totalCap, Math.floor(budget/U));
+  let dp=new Int32Array(limit+1);dp.fill(-1);dp[0]=0;
+  const traces=[];let prevMax=0;
+  for(const r of active){
+    const next=new Int32Array(limit+1);next.fill(-1);
+    const trace=new Uint8Array(limit+1);
+    const base=tri(r.booster);
+    for(let d=0;d<=MAX-r.booster;d++){
+      const cost=tri(r.booster+d)-base;if(cost>limit)break;
+      const gain=r.weight*d,stop=Math.min(prevMax,limit-cost);
+      for(let p=0;p<=stop;p++){
+        if(dp[p]<0)continue;
+        const dest=p+cost,score=dp[p]+gain;
+        if(score>next[dest]){next[dest]=score;trace[dest]=d}
+      }
+    }
+    traces.push(trace);dp=next;prevMax=Math.min(limit,prevMax+r.cap);
+  }
+  // Pareto prefix: at most budget b, maximum gain, minimum cost on ties.
+  const bestAt=new Int32Array(limit+1);let bestCost=0;
+  for(let b=0;b<=limit;b++){if(dp[b]>dp[bestCost])bestCost=b;bestAt[b]=bestCost}
+  function titleAt(rp,withTargets=false){
+    const cost=bestAt[Math.min(limit,Math.floor(rp/U))];
+    const result={titleCost:cost*U,titleGain:dp[cost]};
+    if(withTargets){let p=cost;const targets=initial.slice();
+      for(let i=active.length-1;i>=0;i--){const r=active[i],d=traces[i][p];targets[r.i]=r.booster+d;p-=tri(r.booster+d)-tri(r.booster)}
+      if(p!==0)throw Error('조합 역추적 오류');result.targets=targets;
+    }return result;
+  }
+  const title=titleAt(budget,true);let shopOnly={shopSteps:0,shopCost:0};
+  let winner={shopSteps:0,shopCost:0,...title,totalGain:title.titleGain,used:title.titleCost};
+  for(let tick=start;tick<prices.length;tick++){
+    const shopCost=shopOnly.shopCost+prices[tick];if(shopCost>budget)break;
+    const shopSteps=tick-start+1;shopOnly={shopSteps,shopCost};
+    const t=titleAt(budget-shopCost),totalGain=shopSteps*SHOP_GAIN+t.titleGain,used=shopCost+t.titleCost;
+    if(totalGain>winner.totalGain||(totalGain===winner.totalGain&&used<winner.used)){
+      winner={shopSteps,shopCost,...t,totalGain,used};
+    }
+  }
+  winner={...winner,...titleAt(budget-winner.shopCost,true)};
+  return {shop:{...shopOnly,titleCost:0,titleGain:0,totalGain:shopOnly.shopSteps*SHOP_GAIN,used:shopOnly.shopCost,targets:initial},title:{shopSteps:0,shopCost:0,...title,totalGain:title.titleGain,used:title.titleCost},mix:winner};
+}
+
+</script>
+<script src="./rws-i18n-dict-v13.js?rev=4"></script>
 <script src="./rws-i18n-v13.js?rev=1"></script>
 </body></html>

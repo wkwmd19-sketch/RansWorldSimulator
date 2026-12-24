@@ -29,6 +29,8 @@
   });
   if(extension[0]!==19900000||extension[26]!==65500000||extension.at(-1)!==267100000||extension.reduce((sum,x)=>sum+x,0)!==4399000000)throw Error('65–70% penalty pricing checksum mismatch');
   meta.prices.push(...table,...extension);
+  // Expose the exact shop price table for the title optimizer (read-only snapshot).
+  window.RWS_PENALTY_PRICE_TABLE=Object.freeze(meta.prices.slice());
   p.maxTicks=NEW_END;
   meta.confirmedExtra={fromTick:START,toTickExclusive:END,first:table[0],last:table.at(-1),total:832500000};
   meta.method=String(meta.method||"")+
