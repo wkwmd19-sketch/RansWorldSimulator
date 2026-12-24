@@ -1,7 +1,7 @@
 {
-  "version": "12.2",
+  "version": "12.4",
   "released": "2026-12-24",
-  "name": "RWS v12.2",
-  "notes": "RP상점 패널티무시 65-70% 구간 추가",
-  "entry": "app-v12.2.html"
+  "name": "RWS v12.4",
+  "notes": "칭호 계산기 화면 추가",
+  "entry": "app-v12.4.html"
 }
