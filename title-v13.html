@@ -162,7 +162,19 @@ html{color-scheme:dark}body{min-height:0!important;margin:0}
 .rws-embedded #custom-config-modal:not(.hidden){align-items:flex-start;padding-top:var(--rws-visible-top,18px)}
 .rws-embedded #custom-config-modal>div{max-height:var(--rws-visible-max,85vh)}
 .rws-embedded #custom-config-modal{z-index:100}
-</style></head><body class="bg-slate-950 text-slate-100 font-sans min-h-screen pb-12 antialiased">
+</style><style id="rws-quick-preset-polish">
+button.rws-quick-preset{background:#182333;color:#c4d1e1;border:1px solid #344359;box-shadow:none}
+button.rws-quick-preset:hover{background:#202e40;border-color:#52667e}
+button.rws-quick-preset>div{color:#c4d1e1}
+button.rws-quick-preset>p{color:#9eafc6}
+button.rws-quick-reset{background:#732e35;border-color:#c76670;color:#fff1f1}
+button.rws-quick-reset:hover{background:#923c46;border-color:#f08b96}
+button.rws-quick-reset>div{color:#fff1f1;font-weight:700}
+button.rws-quick-reset>p{color:#ffd0d2}
+button.rws-quick-preset:focus-visible{outline:2px solid #a8c2e4;outline-offset:2px}
+button.rws-quick-reset:focus-visible{outline-color:#ffadb5}
+</style>
+</head><body class="bg-slate-950 text-slate-100 font-sans min-h-screen pb-12 antialiased">
 
   <!-- Header Banner -->
   <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-50 backdrop-blur-md">
@@ -239,19 +251,19 @@ html{color-scheme:dark}body{min-height:0!important;margin:0}
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <button onclick="applyPreset('reset0')" class="p-2.5 bg-slate-900/80 hover:bg-slate-800 border border-slate-800 rounded-xl text-left transition">
+            <button onclick="applyPreset('reset0')" class="rws-quick-preset rws-quick-reset p-2.5 bg-slate-900/80 hover:bg-slate-800 border border-slate-800 rounded-xl text-left transition">
               <div class="text-xs font-semibold text-slate-300">초기화</div>
               <p class="text-[10px] text-slate-400 mt-0.5">전체 0개 (증폭 0%)</p>
             </button>
-            <button onclick="applyPreset('full110_0')" class="p-2.5 bg-indigo-950/40 hover:bg-indigo-900/60 border border-indigo-800/40 rounded-xl text-left transition">
+            <button onclick="applyPreset('full110_0')" class="rws-quick-preset p-2.5 bg-indigo-950/40 hover:bg-indigo-900/60 border border-indigo-800/40 rounded-xl text-left transition">
               <div class="text-xs font-semibold text-indigo-200">전체 110개 (0%)</div>
-              <p class="text-[10px] text-slate-400 mt-0.5">경험치 298.650% / 최종 데미지 119.700%</p>
+              <p class="text-[10px] text-slate-400 mt-0.5">경험치 300.000% / 최종 데미지 120.000%</p>
             </button>
-            <button onclick="applyPreset('full110_40')" class="p-2.5 bg-amber-950/40 hover:bg-amber-900/60 border border-amber-800/40 rounded-xl text-left transition">
+            <button onclick="applyPreset('full110_40')" class="rws-quick-preset p-2.5 bg-amber-950/40 hover:bg-amber-900/60 border border-amber-800/40 rounded-xl text-left transition">
               <div class="text-xs font-semibold text-amber-200">전체 110개 (+40%)</div>
-              <p class="text-[10px] text-slate-400 mt-0.5">경험치 418.110% / 최종 데미지 167.580%</p>
+              <p class="text-[10px] text-slate-400 mt-0.5">경험치 420.000% / 최종 데미지 168.000%</p>
             </button>
-            <button onclick="applyPreset('full110_150')" class="p-2.5 bg-purple-950/40 hover:bg-purple-900/60 border border-purple-800/40 rounded-xl text-left transition">
+            <button onclick="applyPreset('full110_150')" class="rws-quick-preset p-2.5 bg-purple-950/40 hover:bg-purple-900/60 border border-purple-800/40 rounded-xl text-left transition">
               <div class="text-xs font-semibold text-purple-200">전체 110개 (+150%)</div>
               <p class="text-[10px] text-slate-400 mt-0.5">최대 2.5배 증폭</p>
             </button>
@@ -334,7 +346,7 @@ html{color-scheme:dark}body{min-height:0!important;margin:0}
       </div>
     </div>
 
-      <details class="raw-data"><summary>해금 옵션 원본 데이터표 (15개 등급)</summary><p>각 단계 공통 경험치 +1.810%. 아래 표는 해당 단계의 두 번째 옵션입니다. 원본 수치를 그대로 사용하며, 계산 결과는 소수점 넷째 자리에서 반올림하여 셋째 자리까지 표시합니다.</p><div class="raw-data-scroll"><table id="rawUnlockMatrix"></table></div></details>
+      <details class="raw-data"><summary>해금 옵션 데이터표 (15개 등급)</summary><p>각 단계 공통 경험치 +1.818%. 아래 표는 해당 단계의 두 번째 옵션입니다. 실측 총 보유 효과를 기준으로 기초 수치를 보정했으며, 계산 결과는 소수점 넷째 자리에서 반올림하여 셋째 자리까지 표시합니다.</p><div class="raw-data-scroll"><table id="rawUnlockMatrix"></table></div></details>
   </main>
 
   <!-- Modal: Custom Configuration Modal -->
@@ -371,7 +383,7 @@ html{color-scheme:dark}body{min-height:0!important;margin:0}
     <h3>2. 해금 효과와 총 보유 효과</h3><p>각 컬렉션에서 아바타 10개마다 경험치 획득량과 지정된 능력치 한 종류가 해금됩니다. 미해금 상태(0~9개)에서는 카드에 아바타 보유량만 표시되며, 10개를 보유하면 효과 증폭 설정과 해금 효과가 나타납니다. 하단 원본 데이터표에서 단계별 옵션을 확인할 수 있습니다. 해금 효과의 합계에 각 등급의 증폭 배율을 곱해 5종의 총 보유 효과를 표시합니다.</p>
     <h3>3. 칭호 효과 증폭 효율 계산기</h3><p>중점 능력치 한 가지를 선택하고 추가 사용 가능한 RP를 입력하세요. 현재 칭호 상태를 유지하면서 선택한 능력치의 증가량을 최대화하는 증폭률 조합을 계산합니다. 모든 등급의 다음 증폭 1% 비용은 60,000 × (현재 증폭률 + 1) RP입니다. 동일한 증가량이면 비용이 적은 조합을 추천하며, 해당 능력치가 해금되지 않았거나 최대 증폭률인 등급은 제외합니다.</p>
     <h3>4. 결과 확인 및 적용</h3><p>추천 조합과 필요 RP, 남은 RP, 모든 능력치의 예상 변화량을 확인하세요. '추천 증폭률 적용'을 누르면 계산기에서만 증폭률과 남은 예산이 갱신됩니다. 실제 게임에는 영향을 주지 않습니다. 입력 상태를 변경하면 기존 추천 결과는 초기화됩니다.</p>
-    <h3>5. 수치 표시 및 데이터</h3><p>소수점 넷째 자리에서 반올림하여 셋째 자리까지 표시합니다. 중간 계산은 반올림하지 않습니다. 해금 데이터는 Sung님이 제공한 표를 사용하며, 증폭 계산은 기초 효과 × (1 + 증폭률/100)를 기준으로 합니다. 게임 내부 정밀도 및 증폭 계산 방식은 추가 실측 검증이 필요합니다.</p>
+    <h3>5. 수치 표시 및 데이터</h3><p>소수점 넷째 자리에서 반올림하여 셋째 자리까지 표시합니다. 중간 계산은 반올림하지 않습니다. 해금 구조는 Sung님이 제공한 표를 사용하며, 기초 수치는 실측 총 보유 효과를 기준으로 역산했습니다. 증폭 계산은 기초 효과 × (1 + 증폭률/100)를 기준으로 합니다. 추가 실측 검증이 필요합니다.</p>
   </div>
   <div class="help-footer"><button type="button" id="titleHelpDone">확인</button></div>
 </dialog>
@@ -458,9 +470,10 @@ html{color-scheme:dark}body{min-height:0!important;margin:0}
       updateUI();
     }
 
-    // Sung님 제공 원본 표: 10개 단위 해금, 각 단계 경험치 +1.810% 및 두 번째 옵션.
-    // 원본의 두 자리 소수 데이터를 0.01% 단위 정수로 보존한다.
-    const OPTION_CENTS = Object.freeze({exp:181, finalDmg:285, skillDmg:2439, ignore:24, meso:1463});
+    // 원본 해금 구조 유지. 실측 총 보유 효과로 역산한 기초 효과를 정확한 분수로 보관한다.
+    // 각 능력치의 분모는 고정이며 분자 단위 정수로 합산·최적화한다.
+    const OPTION_NUMERATOR = Object.freeze({exp:20, finalDmg:20, skillDmg:1000, ignore:10, meso:600});
+    const OPTION_DENOMINATOR = Object.freeze({exp:11, finalDmg:7, skillDmg:41, ignore:41, meso:41});
     const OPTION_LABEL = {exp:'경험치 획득량', finalDmg:'최종 데미지', skillDmg:'모든 스킬 데미지', ignore:'패널티 무시', meso:'메소 획득량'};
     const OPTION_SHORT = {exp:'경험치', finalDmg:'최종 데미지', skillDmg:'스킬 데미지', ignore:'패널티 무시', meso:'메소'};
     const OPTION_CYCLE = ['finalDmg','skillDmg','ignore','meso'];
@@ -469,7 +482,7 @@ html{color-scheme:dark}body{min-height:0!important;margin:0}
     // 각 열의 11개 해금 단계. 노멀/매직/레어/에픽부터 4등급씩 반복.
     const TITLE_UNLOCK_DATA = RANKS.map((rank, idx)=>Array.from({length:11},(_,step)=>({
       count:(step+1)*10,
-      options:{exp:OPTION_CENTS.exp,[OPTION_CYCLE[(step-idx%4+4)%4]]:OPTION_CENTS[OPTION_CYCLE[(step-idx%4+4)%4]]}
+      options:{exp:OPTION_NUMERATOR.exp,[OPTION_CYCLE[(step-idx%4+4)%4]]:OPTION_NUMERATOR[OPTION_CYCLE[(step-idx%4+4)%4]]}
     })));
     const clampInt = (v,max)=>Math.min(max,Math.max(0,Math.trunc(Number(v)||0)));
 
@@ -479,8 +492,8 @@ html{color-scheme:dark}body{min-height:0!important;margin:0}
         if(unlock.count>clampInt(count,110))break;
         for(const [key,value] of Object.entries(unlock.options))raw[key]+=value;
       }
-      // 가정: 표시된 기초 효과에 해당 등급 증폭 배율을 곱한다.
-      // 0.0001% 단위 정수로 계산하고 합계에서만 소수점을 변환한다.
+      // 분자 × (100 + 증폭률), 실제 백분율 = scaled / (100 × 능력치별 분모).
+      // 합계 및 효율 최적화에 같은 정수 단위를 사용하며 중간 반올림하지 않는다.
       for(const key of STAT_ORDER)scaled[key]=raw[key]*(100+clampInt(boost,150));
       return {raw,scaled};
     }
@@ -494,12 +507,13 @@ html{color-scheme:dark}body{min-height:0!important;margin:0}
         for(const key of STAT_ORDER)totalUnits[key]+=scaled[key];
         if(r.level>=10)totalBoostSum+=r.booster;
       });
-      return {totals:Object.fromEntries(STAT_ORDER.map(key=>[key,totalUnits[key]/10000])),totalUnits,totalBoostSum};
+      return {totals:Object.fromEntries(STAT_ORDER.map(key=>[key,totalUnits[key]/(100*OPTION_DENOMINATOR[key])])),totalUnits,totalBoostSum};
     }
 
     function formatStatValue(key,units) {
-      // 0.0001% 정수에서 4번째 소수 자리를 반올림해 0.001% 단위로 표시.
-      const milli = Math.floor((units+5)/10);
+      // 정확한 정수 분수에서 소수점 넷째 자리를 반올림해 0.001% 단위로 표시.
+      const denominator = OPTION_DENOMINATOR[key];
+      const milli = Math.floor((units*20+denominator)/(2*denominator));
       return '+'+(milli/1000).toLocaleString('ko-KR',{minimumFractionDigits:3,maximumFractionDigits:3})+'%';
     }
 
@@ -810,6 +824,6 @@ function solveTitleAllocation(rows, budgetRP){
 })();
 
 </script>
-<script src="./rws-i18n-dict-v13.js?rev=1"></script>
+<script src="./rws-i18n-dict-v13.js?rev=2"></script>
 <script src="./rws-i18n-v13.js?rev=1"></script>
 </body></html>
