@@ -20,7 +20,7 @@
     const regional=window.__RWS44_MONSTER_READY__;
     if(!regional||regional.count!==162||regional.pageSize!==5||!regional.regionDropdown||regional.regionButtons||!regional.compact||!regional.contextualRange||$("mlRegionChips"))missing.push("몬스터 레벨표 5행·지역 드롭다운");
     if(!$("rws-monster-no-horizontal-scroll"))missing.push("몬스터 레벨표 가로 스크롤 방지 스타일");
-    if(!document.querySelector("#mlTitle .rws-ml-temp")||document.querySelector("#mlTitle .rws-ml-temp").textContent.trim()!=="(임시)")missing.push("몬스터 레벨표 임시 표시");
+    if(!document.querySelector("#mlTitle .rws-ml-temp")||(window.RWSLanguage?.originalText(document.querySelector("#mlTitle .rws-ml-temp")) ?? document.querySelector("#mlTitle .rws-ml-temp").textContent).trim()!=="(임시)")missing.push("몬스터 레벨표 임시 표시");
     if(!window.__RWS39_OCR_INSTALLED__)missing.push("OCR 보조 모듈 (기존 검사 유지)");
     if(!window.__RWS41_OCR_V6_INSTALLED__)missing.push("OCR v6 모듈");
     if(!window.__RWS1101_PET_READY__)missing.push("펫 단계·주사위 확장 모듈");

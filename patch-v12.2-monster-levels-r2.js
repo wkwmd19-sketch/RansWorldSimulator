@@ -150,7 +150,7 @@ function apply(){
 function reset(){$("mlFrom").value=1;$("mlTo").value=787;$("mlExact").value="";$("mlName").value="";$("mlRegion").value="전체";apply()}
 function render(){
  const q=keyword.toLocaleLowerCase("ko-KR");
- const rows=monsters.filter(x=>(exact===null?(x.lv>=from&&x.lv<=to):(x.lv===exact))&&(selectedRegion==="전체"||x.regions.includes(selectedRegion))&&(!q||x.name.toLocaleLowerCase("ko-KR").includes(q)||x.sourceNames.some(name=>name.includes(keyword))));
+ const rows=monsters.filter(x=>(exact===null?(x.lv>=from&&x.lv<=to):(x.lv===exact))&&(selectedRegion==="전체"||x.regions.includes(selectedRegion))&&(!q||x.name.toLocaleLowerCase("ko-KR").includes(q)||x.sourceNames.some(name=>name.includes(keyword))||(window.RWS_I18N_DICT?.[x.name]||[]).some(name=>name.toLocaleLowerCase().includes(q))));
  const maxPage=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));page=Math.min(maxPage,Math.max(1,page));
  const selected=rows.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE),fragment=document.createDocumentFragment();
  if(!selected.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.className="ml-empty";td.textContent="검색 결과가 없습니다.";tr.append(td);fragment.append(tr)}

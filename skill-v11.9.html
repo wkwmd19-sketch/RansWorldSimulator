@@ -98,4 +98,7 @@ for(const dialog of document.querySelectorAll('.skill-dialog')){dialog.querySele
 window.addEventListener('resize',()=>{for(const d of document.querySelectorAll('.skill-dialog[open]'))positionDialog(d);});
 if(embedded){let old=0;const report=()=>{const h=Math.ceil(document.querySelector('main').getBoundingClientRect().height)+4;if(h>10&&h!==old){old=h;parent.postMessage({type:'rwsSkillHeight',height:h},location.origin)}};new ResizeObserver(report).observe(document.querySelector('main'));window.addEventListener('resize',report);report();}
 </script><script src="./rws-skill-summon-v11.7.js"></script>
+
+<script src="./rws-i18n-dict-v13.js?rev=1"></script>
+<script src="./rws-i18n-v13.js?rev=1"></script>
 </body></html>
