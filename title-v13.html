@@ -163,7 +163,7 @@ html{color-scheme:dark}body{min-height:0!important;margin:0}
 .rws-embedded #custom-config-modal>div{max-height:var(--rws-visible-max,85vh)}
 .rws-embedded #custom-config-modal{z-index:100}
 </style><style id="rws-quick-preset-polish">
-button.rws-quick-preset{background:#182333;color:#c4d1e1;border:1px solid #344359;box-shadow:none}
+button.rws-quick-preset{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;line-height:1.35;overflow-wrap:normal;background:#182333;color:#c4d1e1;border:1px solid #344359;box-shadow:none}
 button.rws-quick-preset:hover{background:#202e40;border-color:#52667e}
 button.rws-quick-preset>div{color:#c4d1e1}
 button.rws-quick-preset>p{color:#9eafc6}
@@ -251,21 +251,17 @@ button.rws-quick-reset:focus-visible{outline-color:#ffadb5}
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <button onclick="applyPreset('reset0')" class="rws-quick-preset rws-quick-reset p-2.5 bg-slate-900/80 hover:bg-slate-800 border border-slate-800 rounded-xl text-left transition">
-              <div class="text-xs font-semibold text-slate-300">초기화</div>
-              <p class="text-[10px] text-slate-400 mt-0.5">전체 0개 (증폭 0%)</p>
+            <button type="button" onclick="applyPreset('reset0')" title="모든 아바타 보유량과 증폭률을 0으로 설정" class="rws-quick-preset rws-quick-reset p-2.5 bg-slate-900/80 hover:bg-slate-800 border border-slate-800 rounded-xl text-left transition">
+              <div class="text-xs font-semibold">초기화</div>
             </button>
-            <button onclick="applyPreset('full110_0')" class="rws-quick-preset p-2.5 bg-indigo-950/40 hover:bg-indigo-900/60 border border-indigo-800/40 rounded-xl text-left transition">
-              <div class="text-xs font-semibold text-indigo-200">전체 110개 (0%)</div>
-              <p class="text-[10px] text-slate-400 mt-0.5">경험치 300.000% / 최종 데미지 120.000%</p>
+            <button type="button" onclick="applyPreset('full110_0')" title="모든 아바타 110개 및 증폭률 0%로 설정" class="rws-quick-preset p-2.5 bg-indigo-950/40 hover:bg-indigo-900/60 border border-indigo-800/40 rounded-xl text-left transition">
+              <div class="text-xs font-semibold">아바타 보유량 110개</div>
             </button>
-            <button onclick="applyPreset('full110_40')" class="rws-quick-preset p-2.5 bg-amber-950/40 hover:bg-amber-900/60 border border-amber-800/40 rounded-xl text-left transition">
-              <div class="text-xs font-semibold text-amber-200">전체 110개 (+40%)</div>
-              <p class="text-[10px] text-slate-400 mt-0.5">경험치 420.000% / 최종 데미지 168.000%</p>
+            <button type="button" onclick="applyPreset('full110_40')" title="모든 아바타 110개 및 증폭률 40%로 설정" class="rws-quick-preset p-2.5 bg-amber-950/40 hover:bg-amber-900/60 border border-amber-800/40 rounded-xl text-left transition">
+              <div class="text-xs font-semibold">전체 컬렉션 증폭 (+40%)</div>
             </button>
-            <button onclick="applyPreset('full110_150')" class="rws-quick-preset p-2.5 bg-purple-950/40 hover:bg-purple-900/60 border border-purple-800/40 rounded-xl text-left transition">
-              <div class="text-xs font-semibold text-purple-200">전체 110개 (+150%)</div>
-              <p class="text-[10px] text-slate-400 mt-0.5">최대 2.5배 증폭</p>
+            <button type="button" onclick="applyPreset('full110_150')" title="모든 아바타 110개 및 증폭률 150%로 설정" class="rws-quick-preset p-2.5 bg-purple-950/40 hover:bg-purple-900/60 border border-purple-800/40 rounded-xl text-left transition">
+              <div class="text-xs font-semibold">전체 컬렉션 증폭 (+150%)</div>
             </button>
           </div>
         </div>
@@ -824,6 +820,6 @@ function solveTitleAllocation(rows, budgetRP){
 })();
 
 </script>
-<script src="./rws-i18n-dict-v13.js?rev=2"></script>
+<script src="./rws-i18n-dict-v13.js?rev=3"></script>
 <script src="./rws-i18n-v13.js?rev=1"></script>
 </body></html>
