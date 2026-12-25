@@ -1,7 +1,7 @@
 {
-  "version": "13.1",
-  "released": "2026-12-24",
-  "name": "RWS v13.1",
-  "notes": "편의성 개선",
-  "entry": "app-v13.1.html"
+  "version": "13.2",
+  "released": "2026-12-25",
+  "name": "RWS v13.2",
+  "notes": "RP 상점 SP 증가 최대치 및 필요 RP 수정",
+  "entry": "app-v13.2.html"
 }
